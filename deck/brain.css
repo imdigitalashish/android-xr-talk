@@ -1,0 +1,41 @@
+.reveal .abs[data-brain3d] h2 { top: 40px; font-size: 111px; }
+.reveal .abs[data-brain3d] .caption { bottom: 55px; font-size: 66px; }
+.reveal [data-brain3d] canvas {
+  position: absolute;
+  left: 170px;
+  top: 165px;
+  width: 1580px;
+  height: 744px;
+  cursor: grab;
+  touch-action: none;
+}
+.reveal [data-brain3d] canvas:active { cursor: grabbing; }
+.reveal [data-brain3d] .neural-tag {
+  position: absolute;
+  margin: 0;
+  font: 700 54px/1.1 Caveat, cursive;
+  color: #ffd45c;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.reveal [data-brain3d] .neural-tag:not(.cognition) { right: 1430px; }
+.reveal [data-brain3d] .neural-tag.cognition { left: 1430px; color: #38bdf8; }
+.reveal [data-brain3d] .brain-error { left: 960px; top: 540px; }
+.reveal [data-brain3d]:not(:has(canvas)) .neural-tag { display: none; }
+.reveal [data-brain3d] .neural-tag { white-space: nowrap; }
+.reveal [data-brain3d] .abs-svg { pointer-events: none; }
+.reveal .slides [data-interpretability] h2 { font-size: 130px; }
+.reveal [data-interpretability] .pivot { font-size: 68px; }
+.reveal .slides a.launch-link { text-decoration: none; }
+
+.reveal h2.statement { font-size: 132px; margin: 0 0 40px; line-height: 1.05; }
+.reveal .question { font-size: 74px; font-weight: 600; line-height: 1.15; margin: 0; }
+.reveal a.launch-link { color: #ffd45c; text-decoration: none; border-bottom: 4px solid rgba(255,212,92,0.5); }
+/* Brain Lab recording */
+.reveal .slides section.brain-recording { height: 1080px; padding: 10px 90px 0; }
+.reveal .brain-recording header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.reveal .brain-recording h2 { margin: 0; font-size: 64px; line-height: 1; }
+.reveal .brain-recording .launch-link { font-size: 36px; font-weight: 600; line-height: 1.15; }
+.reveal .brain-recording button { margin: 0 32px 0 auto; padding: 2px 18px; border: 0; border-radius: 6px; background: #ffd45c; color: #0a0a0a; font: 700 36px/1.15 var(--r-main-font); cursor: pointer; }
+.reveal .brain-recording video { display: block; width: 100%; height: auto; max-width: none; max-height: none; object-fit: contain; }
+.reveal .brain-recording .question { margin: 6px 0 0; font-size: 44px; line-height: 1.05; }

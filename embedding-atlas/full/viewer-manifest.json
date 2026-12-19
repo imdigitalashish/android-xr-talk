@@ -1,0 +1,318 @@
+{
+  "pointCount": 1712847,
+  "dimensions": 3,
+  "categoryEncoding": "uint8",
+  "categoryFile": "categories.u8",
+  "metadataFile": "atlas-lite.parquet",
+  "projections": {
+    "tsne": "work/tsne.f32"
+  },
+  "categories": [
+    {
+      "index": 0,
+      "name": "fashion.accessories.belts",
+      "count": 7348,
+      "color": "#47e639"
+    },
+    {
+      "index": 1,
+      "name": "fashion.accessories.eyewear",
+      "count": 5781,
+      "color": "#3f90d9"
+    },
+    {
+      "index": 2,
+      "name": "fashion.accessories.gloves",
+      "count": 966,
+      "color": "#e73038"
+    },
+    {
+      "index": 3,
+      "name": "fashion.accessories.hair_clips",
+      "count": 2854,
+      "color": "#3d80d1"
+    },
+    {
+      "index": 4,
+      "name": "fashion.accessories.hair_ties",
+      "count": 1158,
+      "color": "#e34ddf"
+    },
+    {
+      "index": 5,
+      "name": "fashion.accessories.hats",
+      "count": 5623,
+      "color": "#ef844b"
+    },
+    {
+      "index": 6,
+      "name": "fashion.accessories.headbands",
+      "count": 772,
+      "color": "#3ed22e"
+    },
+    {
+      "index": 7,
+      "name": "fashion.accessories.neckwear",
+      "count": 283,
+      "color": "#9beb2e"
+    },
+    {
+      "index": 8,
+      "name": "fashion.accessories.other",
+      "count": 6986,
+      "color": "#e5603b"
+    },
+    {
+      "index": 9,
+      "name": "fashion.accessories.scarves",
+      "count": 3081,
+      "color": "#b94ada"
+    },
+    {
+      "index": 10,
+      "name": "fashion.accessories.umbrellas",
+      "count": 54,
+      "color": "#f77540"
+    },
+    {
+      "index": 11,
+      "name": "fashion.apparel.apparel_sets",
+      "count": 22578,
+      "color": "#3aee93"
+    },
+    {
+      "index": 12,
+      "name": "fashion.apparel.aprons",
+      "count": 2332,
+      "color": "#9f37db"
+    },
+    {
+      "index": 13,
+      "name": "fashion.apparel.blazers",
+      "count": 36898,
+      "color": "#dd8a57"
+    },
+    {
+      "index": 14,
+      "name": "fashion.apparel.bras",
+      "count": 14408,
+      "color": "#55b5e8"
+    },
+    {
+      "index": 15,
+      "name": "fashion.apparel.dresses",
+      "count": 296613,
+      "color": "#e87f50"
+    },
+    {
+      "index": 16,
+      "name": "fashion.apparel.jumpsuits",
+      "count": 24033,
+      "color": "#bd32d8"
+    },
+    {
+      "index": 17,
+      "name": "fashion.apparel.other",
+      "count": 3531,
+      "color": "#f0439e"
+    },
+    {
+      "index": 18,
+      "name": "fashion.apparel.outerwear",
+      "count": 41520,
+      "color": "#e4c93a"
+    },
+    {
+      "index": 19,
+      "name": "fashion.apparel.pants",
+      "count": 342840,
+      "color": "#50d48b"
+    },
+    {
+      "index": 20,
+      "name": "fashion.apparel.robes",
+      "count": 1257,
+      "color": "#eb625c"
+    },
+    {
+      "index": 21,
+      "name": "fashion.apparel.shapewear",
+      "count": 349,
+      "color": "#e52edc"
+    },
+    {
+      "index": 22,
+      "name": "fashion.apparel.skirts",
+      "count": 73813,
+      "color": "#38dc95"
+    },
+    {
+      "index": 23,
+      "name": "fashion.apparel.socks",
+      "count": 6005,
+      "color": "#3d5edc"
+    },
+    {
+      "index": 24,
+      "name": "fashion.apparel.sweaters",
+      "count": 116248,
+      "color": "#de3834"
+    },
+    {
+      "index": 25,
+      "name": "fashion.apparel.swimwear",
+      "count": 69378,
+      "color": "#c052ef"
+    },
+    {
+      "index": 26,
+      "name": "fashion.apparel.tights",
+      "count": 1297,
+      "color": "#f43051"
+    },
+    {
+      "index": 27,
+      "name": "fashion.apparel.tops",
+      "count": 410917,
+      "color": "#3a2ee9"
+    },
+    {
+      "index": 28,
+      "name": "fashion.apparel.underwear",
+      "count": 8177,
+      "color": "#ef3b7a"
+    },
+    {
+      "index": 29,
+      "name": "fashion.bags.backpacks",
+      "count": 2101,
+      "color": "#de7d5a"
+    },
+    {
+      "index": 30,
+      "name": "fashion.bags.organizers",
+      "count": 1711,
+      "color": "#e1c931"
+    },
+    {
+      "index": 31,
+      "name": "fashion.bags.other",
+      "count": 1788,
+      "color": "#5eee5f"
+    },
+    {
+      "index": 32,
+      "name": "fashion.bags.purses",
+      "count": 12104,
+      "color": "#2ce689"
+    },
+    {
+      "index": 33,
+      "name": "fashion.bags.suitcases",
+      "count": 294,
+      "color": "#5973f9"
+    },
+    {
+      "index": 34,
+      "name": "fashion.bags.wallets",
+      "count": 1230,
+      "color": "#40a0dc"
+    },
+    {
+      "index": 35,
+      "name": "fashion.jewelry.bracelets",
+      "count": 2169,
+      "color": "#e0a35a"
+    },
+    {
+      "index": 36,
+      "name": "fashion.jewelry.brooches",
+      "count": 755,
+      "color": "#48d575"
+    },
+    {
+      "index": 37,
+      "name": "fashion.jewelry.earrings",
+      "count": 3438,
+      "color": "#81df3c"
+    },
+    {
+      "index": 38,
+      "name": "fashion.jewelry.necklaces",
+      "count": 5130,
+      "color": "#64f5d4"
+    },
+    {
+      "index": 39,
+      "name": "fashion.jewelry.other",
+      "count": 400,
+      "color": "#455df5"
+    },
+    {
+      "index": 40,
+      "name": "fashion.jewelry.rings",
+      "count": 3008,
+      "color": "#2b44eb"
+    },
+    {
+      "index": 41,
+      "name": "fashion.jewelry.watch_bands",
+      "count": 12,
+      "color": "#d94b30"
+    },
+    {
+      "index": 42,
+      "name": "fashion.jewelry.watches",
+      "count": 234,
+      "color": "#4bdb50"
+    },
+    {
+      "index": 43,
+      "name": "fashion.other",
+      "count": 43,
+      "color": "#98e74e"
+    },
+    {
+      "index": 44,
+      "name": "fashion.shoes.boots",
+      "count": 28699,
+      "color": "#dd4c55"
+    },
+    {
+      "index": 45,
+      "name": "fashion.shoes.flats",
+      "count": 25292,
+      "color": "#41d54d"
+    },
+    {
+      "index": 46,
+      "name": "fashion.shoes.heels",
+      "count": 40930,
+      "color": "#59b2d5"
+    },
+    {
+      "index": 47,
+      "name": "fashion.shoes.other",
+      "count": 6251,
+      "color": "#2e73ed"
+    },
+    {
+      "index": 48,
+      "name": "fashion.shoes.sandals",
+      "count": 28640,
+      "color": "#6be935"
+    },
+    {
+      "index": 49,
+      "name": "fashion.shoes.slippers",
+      "count": 1821,
+      "color": "#dc5569"
+    },
+    {
+      "index": 50,
+      "name": "fashion.shoes.sneakers",
+      "count": 39697,
+      "color": "#f25f80"
+    }
+  ]
+}

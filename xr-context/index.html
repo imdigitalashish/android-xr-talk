@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Multimodal Context Window</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Crect x='5' y='8' width='22' height='16' rx='4' fill='none' stroke='%23ffd45c' stroke-width='2.5'/%3E%3Cpolygon points='14,12 21,16 14,20' fill='%23ffd45c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- LEFT: XR Glasses Live Interaction -->
+  <section class="panel chat-panel" aria-label="XR Glasses Chat">
+    <header class="panel-head">
+      <div class="head-left">
+        <span class="status-dot"></span>
+        <h2>XR Glasses</h2>
+        <span class="turn-pill" id="turn-pill">Turn 0</span>
+      </div>
+      <div class="head-actions">
+        <button class="btn btn-gold" id="btn-next-turn" type="button" title="Run next XR turn (Space / →)">+1 Turn</button>
+      </div>
+    </header>
+
+    <div class="chat-feed" id="chat-feed">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-badges" aria-hidden="true">
+          <span class="mini-pill pill-img">IMG · 258 tok</span>
+          <span class="mini-pill pill-vid">VID 5s · 1,500 tok</span>
+          <span class="mini-pill pill-txt">TEXT · ~10 tok</span>
+        </div>
+        <p class="empty-title">Start an XR glasses session</p>
+        <p class="empty-sub">Tap a preset below, hit <strong>+1 Turn</strong>, or type a message. Every photo and video clip pours into the <strong>Context Window</strong> on the right — and gets resent on every turn.</p>
+      </div>
+    </div>
+
+    <div class="chat-composer">
+      <div class="quick-chips" id="quick-chips">
+        <button class="chip chip-primary" type="button" data-prompt="desk">Snap photo of desk</button>
+        <button class="chip" type="button" data-prompt="kitchen">Look at kitchen + ask</button>
+        <button class="chip chip-vid" type="button" data-prompt="room5s">Stream 5s room clip</button>
+        <button class="chip chip-vid" type="button" data-prompt="walk10s">Walk to next room (10s video)</button>
+        <button class="chip" type="button" data-prompt="textonly">Text-only question</button>
+        <button class="chip chip-cmd" type="button" data-prompt="/compact">/compact</button>
+      </div>
+
+      <div class="attach-bar" id="attach-bar" role="group" aria-label="Media attached when typing a custom prompt">
+        <span class="attach-label">Attach on Send:</span>
+        <button class="attach-opt active" type="button" data-attach="image" aria-pressed="true">IMG frame (+258 tok)</button>
+        <button class="attach-opt" type="button" data-attach="video" aria-pressed="false">VID 5s clip (+1,500 tok)</button>
+        <button class="attach-opt" type="button" data-attach="text" aria-pressed="false">Text only</button>
+      </div>
+
+      <form class="input-row" id="chat-form" autocomplete="off">
+        <input id="chat-input" type="text" placeholder="Ask your XR glasses or type /compact..." aria-label="Message">
+        <button class="send-btn" type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- RIGHT: Multimodal Context Window Tub -->
+  <section class="panel tub-panel" aria-label="Context Window">
+    <header class="panel-head">
+      <div class="head-left">
+        <a class="back-link" id="back-link" href="../deck/">← Slides</a>
+        <h1>Context Window</h1>
+        <span class="fill-badge" id="fill-badge">0% full</span>
+      </div>
+      <div class="head-actions">
+        <button class="btn btn-icon" id="btn-sound" type="button" title="Toggle sound (M)" aria-pressed="true">🔊 Sound</button>
+        <button class="btn" id="btn-compact" type="button" title="Run /compact (C)">/compact</button>
+        <button class="btn btn-reset" id="btn-reset" type="button" title="Start fresh (R)">Reset</button>
+      </div>
+    </header>
+
+    <div class="meter-strip" id="meter-strip">
+      <div class="meter-meta">
+        <span class="resent-status" id="resent-status">
+          <span class="resent-dot"></span>
+          <span id="resent-text">Resent every turn: <strong>0</strong> / 6,400 tokens</span>
+        </span>
+        <span class="media-breakdown" id="media-breakdown">0 img · 0 depth · 0 vid · 0 text</span>
+      </div>
+      <div class="meter-track" aria-hidden="true">
+        <div class="meter-seg seg-img" id="seg-img"></div>
+        <div class="meter-seg seg-depth" id="seg-depth"></div>
+        <div class="meter-seg seg-vid" id="seg-vid"></div>
+        <div class="meter-seg seg-text" id="seg-text"></div>
+        <div class="meter-seg seg-sum" id="seg-sum"></div>
+        <span class="meter-mark mark-40" title="40% crowded"></span>
+        <span class="meter-mark mark-60" title="60% quality drops"></span>
+      </div>
+    </div>
+
+    <div class="tub-stage" id="tub-stage">
+      <canvas id="tub-canvas" aria-label="Context window filling up with image and video placeholder tiles"></canvas>
+      <div class="overflow-banner" id="overflow-banner" aria-live="polite">
+        Window full — oldest frames pushed out
+      </div>
+    </div>
+
+    <footer class="tub-foot">
+      <div class="legend">
+        <span class="leg"><i class="dot dot-img"></i>Image (258t)</span>
+        <span class="leg"><i class="dot dot-depth"></i>Depth (258t)</span>
+        <span class="leg"><i class="dot dot-vid"></i>Video 1s (300t)</span>
+        <span class="leg"><i class="dot dot-text"></i>Text (~2t)</span>
+        <span class="leg"><i class="dot dot-summary"></i>Summary</span>
+      </div>
+      <div class="tok-count" id="tok-count">0 / 6,400 tok · 0 frames</div>
+    </footer>
+  </section>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

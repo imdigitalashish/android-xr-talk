@@ -1,0 +1,37 @@
+.reveal .abs:is([data-world-model], [data-d4rt]) h2 { top: 35px; }
+.reveal .abs:is([data-world-model], [data-d4rt]) .caption { bottom: 44px; }
+.reveal [data-world-model] canvas {
+  position: absolute;
+  left: 80px;
+  top: 160px;
+  width: 1760px;
+  height: 750px;
+  cursor: grab;
+  touch-action: none;
+}
+.reveal [data-world-model] canvas:active { cursor: grabbing; }
+.reveal .slides [data-token-question] h2 { font-size: 133px; line-height: 1.3; }
+.reveal [data-d4rt] video {
+  position: absolute;
+  left: 48px;
+  top: 184px;
+  margin: 0;
+  width: 1824px;
+  height: 676px;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+.reveal .film-status { left: 960px; top: 534px; color: #a8a398; font-size: 55px; }
+.reveal .slides [data-d4rt] .caption a { color: #f3efe7; font-size: 60px; text-decoration: none; }
+.reveal .slides [data-d4rt] .caption a:hover { color: #ffd45c; }
+.reveal .abs[data-research-path] h2 { font-size: 104px; }
+.reveal [data-research-path] .t { font-size: 63px; }
+.reveal [data-research-path] .detail { font-size: 54px; color: #ffd45c; }
+.reveal .abs[data-research-path] .caption { font-size: 62px; }
+.reveal [data-action-loops] .t { font-size: 55px; }
+.reveal [data-action-loops] .actor { color: #ffd45c; font-size: 60px; }
+.reveal [data-action-loops] .loop-name { color: #a8a398; font-size: 57px; }
+.reveal [data-action-loops] .actor-ring { filter: drop-shadow(0 0 9px #ffd45c66); }
+.reveal .slides [data-taste] h2 { font-size: 180px; }
+.reveal [data-taste] .pivot { max-width: 1350px; margin: 54px auto 0; font-size: 72px; line-height: 1.15; }

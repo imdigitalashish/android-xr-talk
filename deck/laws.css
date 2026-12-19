@@ -1,0 +1,51 @@
+.reveal [data-convergence] .domain { font-size: 57px; }
+.reveal:not(.overview):has(.embed-slide.present) :is(.controls, .slide-number, .progress) { display: none !important; }
+
+.reveal :is([data-bean], [data-cl], [data-u]) .t { position: absolute; margin: 0; font-weight: 700; line-height: 1.06; white-space: nowrap; text-align: center; transform: translate(-50%, -50%); }
+.reveal :is([data-bean], [data-cl], [data-u]) .t.l { transform: translate(0, -50%); text-align: left; }
+.reveal :is([data-bean], [data-cl], [data-u]) .t.big { font-size: 116px; }
+.reveal :is([data-bean], [data-cl], [data-u]) .t.title-l { font-size: 104px; }
+.reveal :is([data-bean], [data-cl], [data-u]) .t.cap { left: 960px; font-size: 72px; }
+.reveal :is([data-bean], [data-cl], [data-u]) .t.lab { font-size: 58px; }
+.reveal :is([data-bean], [data-cl], [data-u]) .t.sub { font-size: 42px; font-weight: 600; color: #a8a398; }
+.reveal :is([data-bean], [data-cl], [data-u]) .t.axis { font-size: 46px; font-weight: 600; color: #a8a398; }
+.reveal :is([data-bean], [data-cl], [data-u]) .t.yaxis { transform: translate(-50%, -50%) rotate(-90deg); }
+.reveal :is([data-bean], [data-cl], [data-u]) .t.ann { font-size: 54px; }
+.reveal :is([data-bean], [data-cl], [data-u]) .t.cl-name { font-size: 42px; color: #a8a398; }
+.reveal :is([data-bean], [data-cl], [data-u]) .t.cl-prompt { font-size: 44px; }
+.reveal :is([data-bean], [data-cl], [data-u]) .t.cl-prompt.small { font-size: 38px; }
+.reveal :is([data-bean], [data-cl], [data-u]) .t.cl-out { font-size: 52px; }
+.reveal :is([data-bean], [data-cl], [data-u]) .t.cl-cap { font-size: 58px; }
+.reveal :is([data-bean], [data-cl], [data-u]) .t.u-cap { font-size: 48px; font-weight: 600; }
+.reveal :is([data-bean], [data-cl], [data-u]) .dim { position: absolute; background: rgba(10, 10, 10, 0.8); }
+
+/* Embedded interactive app slides — clean 44px top dock so nav controls never overlap app buttons */
+.reveal .slides section.embed-slide { padding: 0; width: 1920px; height: 1080px; background: #09090b; }
+.reveal .embed-frame { position: absolute; left: 0; top: 44px; width: 1920px; height: 1036px; border: 0; background: #09090b; }
+.reveal .embed-bar {
+  position: absolute; top: 0; left: 0; right: 0; height: 44px; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 0 20px; box-sizing: border-box;
+  background: #09090b; border-bottom: 1px solid #27272a;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  font-size: 16px; line-height: 1;
+}
+.reveal .embed-bar .embed-tag { color: #ffd45c; font-weight: 600; font-size: 16px; letter-spacing: 0.02em; margin-right: auto; }
+.reveal .embed-bar button, .reveal .embed-bar a {
+  appearance: none; border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #18181b; color: #f3efe7;
+  padding: 6px 14px; border-radius: 8px; cursor: pointer;
+  font-size: 15px; font-weight: 600; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.reveal .embed-bar button:hover, .reveal .embed-bar a:hover { background: rgba(255, 212, 92, 0.16); border-color: #ffd45c; color: #ffd45c; }
+.reveal .embed-status {
+  position: absolute; left: 0; right: 0; top: 44px; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; background: #09090b; color: #a8a398; z-index: 10; pointer-events: none;
+}
+.reveal .embed-status.hidden { display: none; }
+.reveal .embed-status .st-title { font-size: 72px; color: #f3efe7; margin: 0; }
+.reveal .embed-status .st-sub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 24px; color: #ffd45c; margin: 0; }
+
+.reveal .embed-slide .embed-frame { max-width: none; max-height: none; }
+.reveal .slides .embed-bar a:not(:hover) { color: #f3efe7; text-decoration: none; }

@@ -224,10 +224,60 @@
         point(1680,271,1518,361,YEL,32);
         label(1412,261,'Enter LLMs',60,YEL);
         break;
+      case 'situation-flow':
+        point(604,526,665,526,YEL,8);
+        point(1252,526,1313,526,YEL,8);
+        break;
     }
   }
 
   const atlas = document.querySelector('.atlas-slide');
+  const situation = document.querySelector('[data-chalk="situation-flow"]');
+  const toggle = situation.querySelector('.situation-toggle');
+  const playerOrigin = 'https://www.youtube-nocookie.com';
+  let player, readiness, timeout;
+  function photos() {
+    clearInterval(readiness);
+    clearTimeout(timeout);
+    player?.remove();
+    player = null;
+    situation.classList.remove('video-ready');
+    toggle.textContent = 'Video';
+  }
+  function sendPlayer(message) {
+    player.contentWindow.postMessage(JSON.stringify(message), playerOrigin);
+  }
+  function video() {
+    if (!navigator.onLine || player || Reveal.isSpeakerNotes()) return;
+    player = document.createElement('iframe');
+    player.title = 'SituationAdapt · ETH Zürich · UIST 2024';
+    player.allow = 'encrypted-media; fullscreen; picture-in-picture';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.src = `${playerOrigin}/embed/3C_87tDsTGw?rel=0&mute=1&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    situation.append(player);
+    toggle.textContent = 'Photos';
+    // A blocked cross-origin iframe can fire load. Wait for the player's own ready signal.
+    readiness = setInterval(() => sendPlayer({event:'listening', id:1, channel:'widget'}), 300);
+    timeout = setTimeout(photos, 9000);
+  }
+  window.addEventListener('message', event => {
+    if (!player || event.source !== player.contentWindow || event.origin !== playerOrigin) return;
+    if (typeof event.data !== 'string' || !event.data.startsWith('{')) return;
+    const data = JSON.parse(event.data);
+    if (data.event === 'onReady') {
+      clearInterval(readiness);
+      clearTimeout(timeout);
+      sendPlayer({ event:'command', func:'addEventListener', args:['onError'] });
+      situation.classList.add('video-ready');
+    } else if (data.event === 'onError') photos();
+  });
+  toggle.addEventListener('click', () => {
+    if (player) photos();
+    else if (Reveal.getCurrentSlide() === situation && !Reveal.isOverview()) video();
+  });
+  window.addEventListener('offline', photos);
+  window.addEventListener('pagehide', photos);
+
   const scan = document.querySelector('[data-vps-scan]');
   const street = document.querySelector('.street-view');
   let frame;
@@ -256,6 +306,8 @@
 
   function sync() {
     const current = Reveal.isOverview() ? null : Reveal.getCurrentSlide();
+    if (current === situation) video();
+    else if (player) photos();
     if (current === atlas && !frame && !Reveal.isSpeakerNotes()) {
       frame = document.createElement('iframe');
       frame.title = 'Mumbai VPS 3D Photo Atlas';

@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+THESIS: The model is a brain made of its own numbers. Refuses the stats dashboard and the bare matrix heatmap.
+OWN-WORLD: Zamana Embedding Atlas world: #07090d ground, #0c0f15 glass panels, 1px 12% borders, 12-14px radii,
+  system UI face, monospace only for weights. Cyan = negative, amber = positive; amber also marks an edited brain.
+STORY: Matrices sculpt into a brain; it answers Paris; one block of real numbers lifts out and is multiplied;
+  it answers Marseille; reset brings Paris back.
+FIRST VIEWPORT: Brain centred in the space left of a 600px chat panel; model, number count and brain state top-left;
+  one suggestion chip in the chat; the pulsing L14 marker is the only call to action on the brain.
+FORM: Point-cloud brain + camera-anchored slab and multiplier bar; brief-pinned, no concept roll.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brain Lab · Inside an AI brain</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%2307090d' stroke='%237dd3fc' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main id="app" data-mode="loading">
+    <canvas id="scene" aria-label="3D brain made of the model's real weights"></canvas>
+
+    <header class="brand">
+      <h1>Qwen3.5-0.8B</h1>
+      <p><span id="param-count">752,393,024</span> numbers</p>
+      <div id="brain-state" class="brain-state" data-state="original"><span class="dot"></span><span id="brain-state-text">original brain</span></div>
+    </header>
+
+    <button id="pin" class="pin" type="button" hidden aria-label="Open layer 14"><span class="ring"></span><span class="lbl">L14</span></button>
+    <div id="hover" class="hover" role="status" hidden></div>
+
+    <div id="slab-ui" class="slab-ui" hidden>
+      <label class="mult"><span aria-hidden="true">×</span><input id="mult" type="number" step="0.5" value="-3" inputmode="decimal" aria-label="Multiply these weights by"></label>
+      <button id="apply" class="apply" type="button">Apply</button>
+      <p id="slab-note" class="slab-note"></p>
+    </div>
+
+    <div class="corner">
+      <button id="reset" class="reset" type="button" hidden>Reset brain</button>
+      <button id="morph" class="ghost" type="button" title="Matrices ⇄ brain">Matrices ⇄ Brain</button>
+      <span class="legend"><i class="neg"></i>negative <i class="pos"></i>positive</span>
+    </div>
+
+    <button id="chat-open" class="chat-tab" type="button" aria-label="Show chat" aria-controls="chat" hidden><span class="dot"></span>Chat <span aria-hidden="true">‹</span></button>
+    <aside id="chat" class="chat">
+      <header>
+        <strong>Chat</strong>
+        <span id="conn" class="conn" data-conn="connecting">connecting…</span>
+        <button id="clear" class="icon" type="button" title="Clear chat" aria-label="Clear chat">⟲</button>
+        <button id="collapse" class="icon" type="button" title="Hide chat" aria-label="Hide chat" aria-controls="chat" aria-expanded="true">›</button>
+      </header>
+      <div id="log" class="log" aria-live="polite"></div>
+      <footer>
+        <button class="chip" type="button" data-q="What is the capital of France?">What is the capital of France?</button>
+        <form id="ask" autocomplete="off">
+          <input id="q" type="text" placeholder="Ask anything…" aria-label="Message">
+          <button id="send" type="submit" aria-label="Send">↑</button>
+        </form>
+      </footer>
+    </aside>
+  </main>
+</body>
+</html>

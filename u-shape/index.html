@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>U-Shaped Attention · Tub → Tip → Needle</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="ui/style.css">
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="Your prompt as blocks in a tub. Tipped flat, each block rises to the attention the model gives that part of the prompt: tall at the start and end, flat in the middle."></canvas>
+
+<header class="top">
+  <a class="back-link" href="../deck/">← Slides</a>
+  <h1 id="headline" aria-live="polite">Your prompt</h1>
+</header>
+
+<div class="big" id="big">
+  <b id="big-num">2.22×</b>
+  <span>attention on the fact</span>
+</div>
+
+<section class="ask" id="ask" aria-label="Ask the question before and after the document">
+  <div class="ask-grid">
+    <span class="slot"></span>
+    <div class="doc" id="doc-once"></div>
+    <span class="q">?</span>
+    <b class="score lo" id="score-once">8/10</b>
+
+    <span class="q q-new">?</span>
+    <div class="doc" id="doc-twice"></div>
+    <span class="q">?</span>
+    <b class="score hi" id="score-twice">10/10</b>
+  </div>
+  <p class="ask-note" id="ask-note">fact at 50% · in my test</p>
+</section>
+
+<footer class="foot">
+  <span class="src">Attention: Qwen2.5-0.5B · Recall: Qwen2.5-3B (measured)</span>
+  <nav class="nav" aria-label="Beats">
+    <button type="button" class="arrow" id="btn-prev" aria-label="Previous beat">‹</button>
+    <span class="dots" id="dots"></span>
+    <button type="button" class="arrow" id="btn-next" aria-label="Next beat">›</button>
+  </nav>
+</footer>
+
+<script src="ui/app.js"></script>
+</body>
+</html>

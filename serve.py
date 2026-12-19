@@ -9,6 +9,7 @@ from urllib.parse import urlencode, urlsplit
 
 
 ROOT = Path(__file__).resolve().parent
+PUBLIC_DIRS = ("deck", "vps-atlas", "xr-context", "dumb-zone", "embedding-atlas", "clustering", "u-shape", "brain-lab")
 KOTLIN = Path("app/src/main/java/com/systemsofashish/realitylab")
 FIELD_GUIDE = Path("perception/src/main/java/com/systemsofashish/perception")
 REHEARSAL = FIELD_GUIDE / "Rehearsal.kt"
@@ -122,7 +123,7 @@ class DeckHandler(SimpleHTTPRequestHandler):
 
     def translate_path(self, path):
         target = Path(super().translate_path(path)).resolve()
-        if target.is_relative_to(ROOT / "deck") or target.is_relative_to(ROOT / "vps-atlas"):
+        if any(target.is_relative_to(ROOT / directory) for directory in PUBLIC_DIRS):
             return str(target)
         return str(ROOT / "deck" / "not-found")
 

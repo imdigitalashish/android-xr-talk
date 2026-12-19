@@ -459,23 +459,299 @@
       <aside class="notes">25:35–25:45 · Pause here. Act 2 Part B, the LLM era, plugs in after this slide. For the short cut, go directly to the song. Its original full-talk timing is retained.</aside>
     </section>
 
-    <section class="lyrics">
-      <p>AR bol raha…</p>
-      <p>Mera spatial phat gaya, ek bar ke liye toh ab,</p>
-      <p class="hl">Mera anchor delete kr bhi do…</p>
-      <aside class="notes">39:15–39:40 · Lead the first line. Point to the room for the last one. No audio cue.</aside>
+    <section class="abs spatial situation">
+      <h2>Perfect anchor. <span class="hl">Wrong moment.</span></h2>
+      <div class="passthrough">
+        <img src="assets/situationadapt/cooking_before.png" alt="A video panel obscures the cutting area and a shopping panel covers a warning sign.">
+        <img src="assets/situationadapt/kitchen_before.png" alt="Sports and messaging panels crowd the view across the lunch table.">
+      </div>
+      <p class="caption">Geometry works. Context is broken.</p>
+      <p class="caption source">SituationAdapt · ETH Zürich, UIST 2024</p>
+      <aside class="notes">25:45–26:20 · Look left. Imagine the anchor didn’t drift a millimetre. The YouTube panel is still right over the knife and the plate of carrots. The Amazon panel hides the STOP sign. Now look right. Where’s the laptop? What happens when I want to talk to the colleague across the lunch table? The football, WhatsApp and F1 panels are in the way. A flat surface tells us where something fits, not whether it’s safe or polite to put it there.<br>Li et al., SituationAdapt, UIST 2024 · Figure 9d and 9a · CC BY 4.0<br>https://arxiv.org/html/2409.12836v1 · https://www.youtube.com/watch?v=3C_87tDsTGw</aside>
+    </section>
+
+    <section class="abs spatial situation" data-chalk="situation-flow">
+      <h2><span class="hl">SituationAdapt:</span> AI reads the room.</h2>
+      <button type="button" class="situation-toggle">Video</button>
+      <div class="passthrough">
+        <img src="assets/situationadapt/cooking_pc.png" alt="A 3D point cloud with bounding boxes for the sink, plate and warning sign.">
+        <img src="assets/situationadapt/cooking_after.png" alt="Cooking panels moved to the wall, leaving the knife, plate and STOP sign visible.">
+        <img src="assets/situationadapt/kitchen_after.jpg" alt="The panels moved left, clearing the colleague’s face and laptop.">
+      </div>
+      <p class="caption">Perceive 3D → LLM reasons → UI moves out of the way.</p>
+      <p class="caption source">SituationAdapt · ETH Zürich, UIST 2024</p>
+      <aside class="notes">26:20–27:05 · Press Play for ETH Zürich’s muted demo. Photos switches back to the three offline figures. Left: SituationAdapt detects the sink, plate and warning sign and computes 3D bounding boxes. A vision-language model scores how suitable each region is for overlays and interaction, considering safety and social cues. Middle: the optimiser moves the recipe video up to the blank wall. Now you can see the knife, carrot, plate and STOP sign. Right: back at lunch, the panels shift left so the colleague’s face and laptop stay clear.<br>“Awesome — an LLM solved it for ONE frame. Now wear those glasses for 10 minutes… and watch the 3 Laws of AI break it.”<br>Li et al., SituationAdapt, UIST 2024 · Figure 9e, 9f and 9c · CC BY 4.0<br>https://siplab.org/projects/SituationAdapt · https://arxiv.org/html/2409.12836v1 · https://www.youtube.com/watch?v=3C_87tDsTGw</aside>
+    </section>
+
+    <section class="abs spatial" data-convergence>
+      <svg class="abs-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+      <h2>Everything converges to <span class="hl">Transformers</span>.</h2>
+      <p class="t domain">LLMs (Gemini)</p>
+      <p class="t domain">Vision (ViT)</p>
+      <p class="t domain">Audio / Voice</p>
+      <p class="t domain">D4RT (4D Vision)</p>
+      <p class="t domain">World Models</p>
+      <p class="t domain">Robotics (VLAs)</p>
+      <p class="t hl" style="left:960px;top:552px;font-size:91px">Transformers</p>
+      <p class="caption">Different domains. Same engine underneath.</p>
+      <aside class="notes">Before we look at why XR + AI breaks, look at where the arrows meet. Gemini, Vision Transformers, voice models, Google’s D4RT, world models and vision-language-action models in robotics all have examples using Transformers. The industry is converging on a shared idea: attention lets each token weigh information from other tokens. Text, image patches and audio can become tokens. Not every AI system uses this architecture, and sharing it doesn’t guarantee the same behaviour.<br>https://arxiv.org/abs/1706.03762 · https://arxiv.org/abs/2010.11929 · https://deepmind.google/blog/d4rt-teaching-ai-to-see-the-world-in-four-dimensions/</aside>
+    </section>
+
+    <section class="cliff">
+      <h2><span class="hl">Three Laws</span> of AI</h2>
+      <aside class="notes">Pause. Let it land. Whether the Transformer reads text or sits behind a pair of smart glasses, ask the same three questions. I call them laws; treat them as hypotheses to test, not universal guarantees.</aside>
+    </section>
+
+    <section class="embed-slide" data-embed="../xr-context/" data-focus data-label="Live · Multimodal Context Window">
+      <div class="embed-bar">
+        <span class="embed-tag">1/7 · Multimodal Context Window</span>
+        <button type="button" data-nav="prev">← Prev</button>
+        <button type="button" data-nav="next">Next →</button>
+        <a href="../xr-context/" target="_blank" rel="noopener">Open ↗</a>
+      </div>
+      <div class="embed-status">
+        <p class="st-title">Multimodal Context Window</p>
+        <p class="st-sub">Loading ../xr-context/ …</p>
+      </div>
+      <iframe class="embed-frame" title="Multimodal Context Window" loading="lazy"></iframe>
+      <aside class="notes">Start with one short message. Ask how much room is left. Add an image and a video placeholder, then compare the available context. The media are illustrative, not a real video stream or a measured Gemini token budget. Use Next → for the first law.</aside>
+    </section>
+
+    <section class="abs" data-bean>
+      <svg class="abs-svg" viewBox="0 0 1920 1080" aria-hidden="true">
+        <g data-g="left"></g>
+        <g class="fragment" data-fragment-index="0" data-g="arrow"></g>
+        <g class="fragment" data-fragment-index="0" data-g="right"></g>
+      </svg>
+      <p class="t l title-l" style="left:140px;top:120px">Law 1 · The Dumb Zone</p>
+      <p class="t big good" style="left:490px;top:430px">Einstein</p>
+      <p class="t lab" style="left:490px;top:540px">Turn 1 · clean tub</p>
+      <p class="t sub" style="left:490px;top:615px">razor-sharp answers</p>
+
+      <p class="t big bad fragment" data-fragment-index="0" style="left:1430px;top:430px">Mr. Bean</p>
+      <p class="t lab fragment" data-fragment-index="0" style="left:1430px;top:540px">Turn 40 · crowded tub</p>
+      <p class="t sub fragment" data-fragment-index="0" style="left:1430px;top:615px">accuracy plunges</p>
+
+      <p class="t cap fragment" data-fragment-index="1" style="top:860px">Quality falls <span class="hl">long before the window is full</span>.<br>Open Slide 9 on your phone — <span class="hl">draw where you think Einstein goes.</span></p>
+      <aside class="notes">6:00–6:20 (20s) · Quick laugh + punchy framing: why do coding agents turn from Einstein on Turn 1 into Mr. Bean by Turn 40? Tell the room to open the next slide on their phone and draw their guess on the blank graph!</aside>
+    </section>
+
+    <section class="embed-slide" data-embed="../dumb-zone/" data-label="Live · You Draw It: Bet on Einstein">
+      <div class="embed-bar">
+        <span class="embed-tag">2/7 · You Draw It: Bet on Einstein</span>
+        <button type="button" data-nav="prev">← Prev</button>
+        <button type="button" data-nav="next">Next →</button>
+        <a href="../dumb-zone/" target="_blank" rel="noopener">Open ↗</a>
+      </div>
+      <div class="embed-status">
+        <p class="st-title">You Draw It: Bet on Einstein</p>
+        <p class="st-sub">Loading ../dumb-zone/ …</p>
+      </div>
+      <iframe class="embed-frame" title="You Draw It: Bet on Einstein — Interactive Dumb Zone Graph" loading="lazy"></iframe>
+      <aside class="notes">6:20–7:40 (80s) · Round 1 (GPT-4.1, claims 1M): ask the room to draw on their phones (or press F for typical crowd guess / drag live on stage) → hit Space to Reveal Reality → Dumb Zone lights up past 16K, Einstein flips to Mr. Bean, red "Your optimism" gap appears! Press T to drop Turn 0 (43.8K before typing "hi"!). Press C for /compact. Press 2 for Round 2 (Gemini 2.0 Flash, claims 1M) — they guess more pessimistically and it STILL plunges to 16.4%!</aside>
+    </section>
+
+    <section class="embed-slide" data-embed="../embedding-atlas/" data-label="Live · Zamana Embedding Atlas">
+      <div class="embed-bar">
+        <span class="embed-tag">3/7 · Zamana Embedding Atlas</span>
+        <button type="button" data-nav="prev">← Prev</button>
+        <button type="button" data-nav="next">Next →</button>
+        <a href="../embedding-atlas/" target="_blank" rel="noopener">Open ↗</a>
+      </div>
+      <div class="embed-status">
+        <p class="st-title">Zamana Embedding Atlas</p>
+        <p class="st-sub">Loading 1.7M points …</p>
+      </div>
+      <iframe class="embed-frame" title="Zamana Embedding Atlas: 1.7M product-image embeddings in 3D" loading="lazy"></iframe>
+      <aside class="notes">8:40–9:10 (30s) · Clustering at production scale: 1,712,847 real Zamana product-image embeddings (3,072D → 128D → 3D t-SNE), coloured by 51 categories. Similar things land together — dresses, pants, tops form their own regions. Drag to orbit; search a category or untick categories on the right. WASD moves, Q/E lowers/raises. Use the top bar's Next → to go to the Clustering Law demo.</aside>
+    </section>
+
+    <section class="abs" data-cl>
+      <svg class="abs-svg" viewBox="0 0 1920 1080" aria-hidden="true">
+        <g class="cl-hl1"></g>
+        <g class="cl-hl2"></g>
+        <g class="cl-map"></g>
+        <g class="cl-a1"></g>
+        <g class="cl-a2"></g>
+      </svg>
+      <p class="t l title-l" style="left:170px;top:110px">Law 2 · The Clustering Law</p>
+      <p class="t cl-name" style="left:700px;top:505px">frontend</p>
+      <p class="t cl-name" style="left:960px;top:465px">backend</p>
+      <p class="t cl-name" style="left:1220px;top:505px">auth</p>
+      <p class="t cl-name" style="left:700px;top:765px">payments</p>
+      <p class="t cl-name" style="left:960px;top:805px">design</p>
+      <p class="t cl-name" style="left:1220px;top:765px">deploy</p>
+      <p class="t cl-prompt cl-p1" style="left:335px;top:500px">Add rate limiting<br>to /login</p>
+      <p class="t cl-prompt small cl-p2" style="left:335px;top:500px">Build frontend,<br>backend, login,<br>payments, design<br>&amp; deploy it</p>
+      <p class="t cl-out cl-o1" style="left:1600px;top:400px;color:#6fcf97">focused answer ✓</p>
+      <p class="t cl-out cl-o2" style="left:1600px;top:530px;color:#ff6f61">scattered,<br>non-deterministic ✗</p>
+      <p class="t cl-cap" style="left:960px;top:940px">Your prompt activates neuron clusters.<br><span class="hl">Don't know the words → can't activate the neurons → learn more.</span></p>
+      <span class="fragment step" data-fragment-index="0"></span>
+      <span class="fragment step" data-fragment-index="1"></span>
+      <span class="fragment step" data-fragment-index="2"></span>
+      <aside class="notes">7:40–8:40 (60s) · Crucial inference connecting back to the opening: your words literally select which neuron clusters fire. If you don't know your domain's words, you can't activate those neurons — so you have to learn more.</aside>
+    </section>
+
+    <section class="embed-slide" data-embed="../clustering/" data-label="Live · Clustering Law Demo">
+      <div class="embed-bar">
+        <span class="embed-tag">4/7 · Clustering Demo</span>
+        <button type="button" data-nav="prev">← Prev</button>
+        <button type="button" data-nav="next">Next →</button>
+        <a href="../clustering/" target="_blank" rel="noopener">Open ↗</a>
+      </div>
+      <div class="embed-status">
+        <p class="st-title">Clustering / Prompt-Footprint</p>
+        <p class="st-sub">Loading ../clustering/ …</p>
+      </div>
+      <iframe class="embed-frame" title="Clustering Law Prompt-Footprint Demo" loading="lazy"></iframe>
+      <aside class="notes">9:10–10:00 (50s) · Now your own prompts on the same idea: Click one focused preset vs one messy 6-job prompt to show scattered clusters live.</aside>
+    </section>
+
+    <section class="abs" data-u>
+      <svg class="abs-svg" viewBox="0 0 1920 1080" aria-hidden="true">
+        <g class="u-axis"></g>
+        <g class="u-glow"></g>
+        <g class="u-cells"></g>
+        <path class="u-curve" d="M265,280 C400,520 640,560 960,560 C1280,560 1520,520 1655,280" fill="none" stroke="#f3efe7" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+      <div class="dim u-dim" style="left:468px;top:645px;width:982px;height:90px"></div>
+      <p class="t l title-l u-title" style="left:170px;top:110px">Law 3 · U-Shaped Attention</p>
+      <p class="t axis yaxis u-ylab" style="left:180px;top:430px">attention</p>
+      <p class="t axis" style="left:330px;top:785px">first</p>
+      <p class="t axis" style="left:960px;top:785px">middle</p>
+      <p class="t axis" style="left:1590px;top:785px">last</p>
+      <p class="t ann u-rem" style="left:330px;top:235px;color:#6fcf97">remembered</p>
+      <p class="t ann u-rem" style="left:1590px;top:235px;color:#6fcf97">remembered</p>
+      <p class="t ann u-lost" style="left:960px;top:470px;color:#ff6f61">lost in the middle</p>
+      <p class="t u-cap" style="left:960px;top:925px">Put critical instructions at the start and repeat key constraints at the end.</p>
+      <span class="fragment step" data-fragment-index="0"></span>
+      <span class="fragment step" data-fragment-index="1"></span>
+      <span class="fragment step" data-fragment-index="2"></span>
+      <aside class="notes">9:30–10:15 (45s) · Opens on just the graph. Start and end get attention; middle fades. Last click: the sentence + "Law 3 · U-Shaped Attention" headline together. Next slide: measured Qwen2.5 recall + attention sink.</aside>
+    </section>
+
+    <section class="embed-slide" data-embed="../u-shape/" data-focus data-label="Live · U-Shaped Attention">
+      <div class="embed-bar">
+        <span class="embed-tag">5/7 · U-Shaped Attention — Tub → Tip → Needle</span>
+        <button type="button" data-nav="prev">← Prev</button>
+        <button type="button" data-nav="next">Next →</button>
+        <a href="../u-shape/" target="_blank" rel="noopener">Open ↗</a>
+      </div>
+      <div class="embed-status">
+        <p class="st-title">U-Shaped Attention</p>
+        <p class="st-sub">Loading ../u-shape/ …</p>
+      </div>
+      <iframe class="embed-frame" title="U-Shaped Attention — Tub, Tip, Needle, Ask twice" loading="lazy"></iframe>
+      <aside class="notes">10:15–11:05 (50s) · The clicker drives the demo (7 beats, → each). 1) Tub: words pour in, the red fact lands in the middle. 2) Tip: the tub folds into measured attention per slice — start 1.6×, middle ~0.1×, end 8.2×; token 0 is the sink (35.7%). 3) Flick: the fact slides to the end and rides up. 4) Needle at 0%: 2.22×. 5) At 50%: 0.51× — less than its fair share. 6) At 100%: 3.79×; the line is the 11 measured points, no fitted curve. 7) Ask twice: middle recall 8/10 → 10/10 (fact at 50%, in my test). → on the last beat returns to the deck.</aside>
+    </section>
+
+    <section class="abs" data-brain3d="general" data-transition="none">
+      <h2>Imagine a <span class="hl">generalized brain</span>.</h2>
+      <p class="t brain-error" hidden>WebGL unavailable. Use the Brain Lab recording.</p>
+      <p class="caption">One Transformer. Billions of weights.</p>
+      <aside class="notes">Picture a general-purpose Transformer. Drag the brain to turn it. The shape is an analogy: a resampled cortical surface from Brain Lab, not a map of a Transformer’s anatomy. Each point in the original data carries a sampled Qwen weight. The connections and impulses here are illustrative. The small Qwen model we’ll open in Brain Lab has about 752 million language-model parameters.</aside>
+    </section>
+
+    <section class="abs" data-brain3d="spatial" data-transition="none">
+      <h2>Now <span class="hl">edit</span> it.</h2>
+      <svg class="abs-svg" viewBox="0 0 1920 1080" fill="none" stroke-width="3" aria-hidden="true">
+        <polyline data-beam="0" stroke="#ffd45c"></polyline>
+        <polyline data-beam="1" stroke="#38bdf8"></polyline>
+      </svg>
+      <p class="neural-tag">Spatial Navigation ↑</p>
+      <p class="neural-tag cognition">Spatial Cognition ↑</p>
+      <p class="t brain-error" hidden>WebGL unavailable. Use the Brain Lab recording.</p>
+      <p class="caption">Boost <span class="hl">spatial navigation</span> &amp; <span class="hl">spatial cognition</span> — inside the weights.</p>
+      <aside class="notes">What if we could isolate a computation that helps with spatial navigation, then change just that behaviour? Watch the highlighted region. It’s a visual metaphor, not an identified parietal region in Qwen or a measured improvement. Before claiming an edit worked, test unseen navigation problems and check what got worse.</aside>
+    </section>
+
+    <section class="cliff" data-interpretability>
+      <h2><span class="hl">Mechanistic</span> Interpretability</h2>
+      <p class="pivot">Where every Transformer industry is moving next.</p>
+      <aside class="notes">Language, vision, XR, world models, robotics: wherever we use Transformers, I see a new frontier. Instead of only prompting from outside, can we identify the circuits behind a behaviour and test that explanation by intervening? That’s mechanistic interpretability. A weight edit can be an experiment, but a changed answer alone doesn’t explain the mechanism. Let’s look at a live brain right now.<br>https://transformer-circuits.pub/2021/framework/index.html</aside>
+    </section>
+
+    <section class="brain-recording">
+      <header>
+        <h2>What does an AI's brain actually look like?</h2>
+        <button type="button" aria-controls="brain-recording-player" hidden>Play recording</button>
+        <a class="launch-link" href="assets/brain-lab-recording.mp4" target="_blank" rel="noopener">Open video ↗</a>
+      </header>
+      <video id="brain-recording-player" width="1798" height="972" src="assets/brain-lab-recording.mp4"
+        poster="assets/brain-lab-poster.jpg" muted playsinline controls preload="none" aria-label="Brain Lab screen recording"></video>
+      <p class="question fragment">And what happens if we <span class="hl">change it</span>?</p>
+      <aside class="notes">(20s) · Don't answer "why Doraemon vs Jarvis" yet — leave that loop open. "To answer that, we need to ask a question almost nobody asks…" Read the line. Pause. Click: "And what happens if we change it?" Then straight into the live brain.</aside>
+    </section>
+
+    <!-- 4c · LIVE DEMO 1: Brain Lab (runs in its own tab at 127.0.0.1:8790, not embedded) -->
+    <section>
+      <h2 class="statement">Live · <span class="hl">Brain Lab</span></h2>
+      <p class="question" style="margin-top:40px"><a class="launch-link" href="http://127.0.0.1:8790/" target="_blank" rel="noopener">Open Brain Lab ↗</a></p>
+      <aside class="notes">(90s) · Before the talk: ./brain-lab/start.sh (ready in 20–40 s; quit CapCut etc.). 1) "This is a real AI, running on this laptop right now. No internet. This brain is made of 752 million numbers — that's all an AI is." 2) Ask the ROOM first: "Capital of France?" → they shout Paris. Type it → Paris. "Good, it agrees with you." 3) "Now let's do brain surgery." Click L14 → the block rises. "One million numbers, out of 752 million. Multiply by minus three." Apply. 4) "Same question. I haven't changed the prompt. I haven't retrained it." Ask the room what it will say → ask → Marseille. PAUSE for the reaction. 5) "0.1% of its brain — and it now believes the capital of France is Marseille." Reset → Paris: "And back." 6) Bridge: "If changing a few numbers can change what an AI believes, imagine what the words you type into it can do. That's today." Runs in its own browser tab, not inside the deck: click "Open Brain Lab", do the demo, then switch back to this tab and press →.</aside>
+    </section>
+
+    <section class="cliff">
+      <h2>But it’s still <span class="hl">tokens</span>.</h2>
+      <aside class="notes">We changed the weights and the answer changed. What came out of that language model? Text tokens. Now imagine the cup beside my laptop starts falling. I don’t want a beautiful sentence about gravity. I want to know where to put my hand. Robotics needs a way to model that physical change.</aside>
+    </section>
+
+    <section class="abs" data-world-model>
+      <h2><span class="hl">World Models</span></h2>
+      <p class="caption">Built for physical reality — 3D + time.</p>
+      <aside class="notes">Watch the ball next to the chai. Point to where you think it will hit the table. Drag to change your viewpoint. The object’s path through the room stays the same even though the image changes. A world model can help predict how a scene evolves, including what happens after an action. This is a procedural illustration of motion through time, not a recording or a learned prediction.<br>https://worldmodels.github.io/</aside>
+    </section>
+
+    <section class="cliff" data-token-question>
+      <h2>It’s still <span class="hl">Transformers</span>.<br><span class="fragment">Then how is it different?</span></h2>
+      <aside class="notes">Wait for a guess, then advance. A Transformer can still operate on tokens. But what does one token represent? A word fragment, an image patch, a measurement? Think about catching a falling cup. You learnt the timing from seeing and moving, not just reading sentences about falling cups. The brain analogy is about experience, not identical electrical codes. The inputs, training objective and outputs determine what a model learns to predict. Not all world models use Transformers.</aside>
+    </section>
+
+    <section class="abs" data-d4rt>
+      <h2>Check out: <span class="hl">D4RT</span></h2>
+      <p class="t film-status" role="status">Loading the DeepMind film…</p>
+      <p class="caption"><a href="https://deepmind.google/blog/d4rt-teaching-ai-to-see-the-world-in-four-dimensions/" target="_blank" rel="noopener">Google DeepMind · Dynamic 4D Reconstruction &amp; Tracking</a></p>
+      <aside class="notes">One project to look up after this meetup: Google DeepMind’s D4RT. A unified encoder-decoder Transformer encodes video geometry and motion. Its decoder answers a point query: where is this pixel in 3D at another time, as seen by a chosen camera? That’s reconstruction and tracking, not a language answer or a complete robot controller. If offline, use the ball from the previous scene to illustrate the same question.<br>https://deepmind.google/blog/d4rt-teaching-ai-to-see-the-world-in-four-dimensions/</aside>
+    </section>
+
+    <section class="abs" data-research-path>
+      <h2>Your next venture as an <span class="hl">AR researcher</span>.</h2>
+      <svg class="abs-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+      <p class="t" style="left:410px;top:348px">1 · Right I/O format</p>
+      <p class="t detail" style="left:1270px;top:348px">vision · pose · 4D for your use case</p>
+      <p class="t" style="left:487px;top:537px">2 · Train on Transformers</p>
+      <p class="t detail" style="left:1242px;top:537px">obeying the 3 Laws</p>
+      <p class="t" style="left:563px;top:726px">3 · Mechanistic Interpretability</p>
+      <p class="t detail" style="left:1415px;top:726px">fix discrepancies inside the weights</p>
+      <p class="caption">Same Transformers. Same 3 Laws. Your edge is I/O + weights.</p>
+      <aside class="notes">Pick one question: where will that ball land? Specify what the model gets to see and how you’ll check its prediction. For a Transformer, test the three laws as hypotheses: vary context length, distractors and the position of the decisive event. If it fails, inspect what changed inside. Try a targeted intervention, restore the baseline, then check held-out scenes and regressions. Mechanistic interpretability can guide an edit; it doesn’t guarantee a fix.<br>https://transformer-circuits.pub/2021/framework/index.html</aside>
+    </section>
+
+    <section class="abs" data-action-loops>
+      <h2>XR aur robotics mein…</h2>
+      <svg class="abs-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+      <p class="caption"><span class="hl">ek matra ka hi antar hai.</span></p>
+      <aside class="notes">Trace the top row: perceive, reason, guide the human, the human acts, verify. Now trace the bottom: perceive, reason, the robot acts, verify. Kaun act kar raha hai? In this simplified loop, that’s the difference. An AR engineer already thinks about perception, coordinates and feedback. Robot control and physical safety still need their own engineering. In either case, check what actually happened.</aside>
+    </section>
+
+    <section class="cliff" data-taste>
+      <h2><span class="hl">Taste</span> is your moat.</h2>
+      <p class="pivot">Building the AR world is 50%. The next 50% is your taste &amp; research.</p>
+      <aside class="notes">The 50/50 split is my way of thinking about the work, not a measured statistic. Many people can build a basic anchor now. The interesting half is choosing the right problem, deciding which evidence matters and testing your idea from first principles. That’s where your taste and research take you into world models and robotics. Pause, then leave the QR on screen.</aside>
     </section>
 
     <section class="thanks">
       <h2>Thank you</h2>
-      <img src="assets/qr-systemsofashish.svg" alt="Scan for https://systemsofashish.com">
-      <p class="hl">@imdigitalashish</p>
-      <aside class="notes">39:40–39:50 · Leave the QR up while people scan. https://systemsofashish.com</aside>
+      <img src="assets/qr-instagram.svg" alt="Scan for https://www.instagram.com/imdigitalashish/">
+      <p class="hl">Instagram · @imdigitalashish</p>
+      <aside class="notes">39:40–39:50 · Leave the QR up while people scan. https://www.instagram.com/imdigitalashish/</aside>
     </section>
 
   </div>
 </div>
 <link rel="stylesheet" href="spatial-cloud.css">
+<link rel="stylesheet" href="laws.css">
+<link rel="stylesheet" href="brain.css">
+<link rel="stylesheet" href="closing.css">
 <script src="vendor/reveal/reveal.js"></script>
 <script src="vendor/reveal/plugin/notes.js"></script>
 <script src="vendor/gsap/gsap.min.js"></script>
@@ -488,6 +764,23 @@
 <script src="vocabulary.js"></script>
 <script src="spatial-cloud.js"></script>
 <script>
+// Reveal's data-autoplay waits for loadeddata, which preload="none" defers until play().
+(() => {
+  const slide = document.querySelector('.brain-recording');
+  const video = slide.querySelector('video');
+  const button = slide.querySelector('button');
+  const play = () => video.play().catch(error => {
+    if (error.name === 'NotAllowedError') button.hidden = false;
+    else if (error.name !== 'AbortError') console.error('Cannot play the Brain Lab recording:', error);
+  });
+  slide.addEventListener('visible', play);
+  button.addEventListener('click', play);
+  video.addEventListener('playing', () => { button.hidden = true; });
+  Reveal.on('slidechanged', ({ previousSlide }) => {
+    if (previousSlide === slide) video.load();
+  });
+})();
+
 Reveal.initialize({
   width: 1920, height: 1080, margin: 0.04,
   hash: true, controls: true, progress: true, slideNumber: 'c/t', scrollActivationWidth: null,
@@ -516,11 +809,16 @@ Reveal.initialize({
   Kit.steps(slide, tl);
 })();
 
+</script>
+<script src="laws.js"></script>
+<script src="brain.js"></script>
+<script src="closing.js"></script>
+<script>
 if (location.hostname === '127.0.0.1' && new URLSearchParams(location.search).has('watch')) {
   let previous;
   async function watch() {
     try {
-      const versions = await Promise.all(['index.html', 'sketches.js', 'present.js', 'vocabulary.css', 'vocabulary.js', 'demos.js', 'spatial-cloud.js', 'spatial-cloud.css'].map(async file => {
+      const versions = await Promise.all(['index.html', 'sketches.js', 'present.js', 'vocabulary.css', 'vocabulary.js', 'demos.js', 'spatial-cloud.js', 'spatial-cloud.css', 'laws.css', 'laws.js', 'brain.css', 'brain.js', 'closing.css', 'closing.js', 'world-model.js'].map(async file => {
         const response = await fetch(file, { method: 'HEAD', cache: 'no-store' });
         if (!response.ok) throw new Error(`Preview: HTTP ${response.status}`);
         return response.headers.get('Last-Modified') + response.headers.get('Content-Length');

@@ -56,3 +56,51 @@
 .reveal .slides .atlas-slide .atlas-link:hover { color: #ffd45c; }
 .reveal:not(.overview):has(.atlas-slide.present) :is(.controls, .progress, .slide-number) { display: none !important; }
 .reveal .slides .cliff .pivot { font-size: 77px; color: #a8a398; margin-top: 48px; }
+.reveal .situation h2 { top: 32px; font-size: 108px; }
+.reveal .situation .passthrough {
+  position: absolute;
+  inset: 174px 34px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 42px;
+  height: 704px;
+}
+.reveal .situation .passthrough img {
+  width: 704px;
+  height: 704px;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  margin: 0;
+}
+.reveal [data-chalk="situation-flow"] .passthrough { gap: 92px; }
+.reveal [data-chalk="situation-flow"] .passthrough img { width: 556px; height: 556px; }
+.reveal .abs.situation .caption { bottom: 98px; font-size: 66px; }
+.reveal .abs.situation .source { bottom: 41px; font-size: 39px; }
+.reveal .situation-toggle {
+  position: absolute;
+  right: 130px;
+  top: 71px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: #ffd45c;
+  font: 700 48px/1.2 Caveat, cursive;
+  text-decoration: underline;
+  text-underline-offset: .14em;
+}
+.reveal .situation-toggle:focus-visible { outline: 3px dashed currentColor; }
+.reveal .situation iframe {
+  position: absolute;
+  top: 178px;
+  left: 344px;
+  width: 1232px;
+  height: 693px;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  visibility: hidden;
+}
+.reveal .situation.video-ready iframe { visibility: visible; }
+.reveal .situation.video-ready :is(.passthrough, .abs-svg) { visibility: hidden; }

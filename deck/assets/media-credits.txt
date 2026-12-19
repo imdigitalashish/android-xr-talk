@@ -56,3 +56,19 @@ D4RT · Google DeepMind, dynamic reconstruction and tracking
 https://deepmind.google/blog/d4rt-teaching-ai-to-see-the-world-in-four-dimensions/
 AgentHands · Google Research, gesture demo and orchid tutoring
 https://research.google/blog/agenthands-generating-interactive-hand-gestures-for-spatially-grounded-agent-conversations-in-xr/
+
+SituationAdapt: Contextual UI Optimization in Mixed Reality with Situation
+Awareness via LLM Reasoning (UIST 2024), Figure 9.
+Zhipeng Li, Christoph Gebhardt, Yves Inglin, Nicolas Steck, Paul Streli
+and Christian Holz, ETH Zürich. © 2024 the authors.
+https://siplab.org/projects/SituationAdapt
+https://arxiv.org/html/2409.12836v1
+arXiv v1 license: https://creativecommons.org/licenses/by/4.0/
+Original panels, unmodified, resized for display and arranged in a new order.
+The arrows between panels are additions to the slide.
+Source directory: https://arxiv.org/html/2409.12836v1/figures/application/
+9d cooking_figures/cooking_before.png → situationadapt/cooking_before.png
+9a kitchen_figures/kitchen_before.png → situationadapt/kitchen_before.png
+9e cooking_figures/cooking_pointcloud.png → situationadapt/cooking_pc.png
+9f cooking_figures/cooking_after.png → situationadapt/cooking_after.png
+9c kitchen_figures/kitchen_after_unpixelized.jpg → situationadapt/kitchen_after.jpg

@@ -12,7 +12,7 @@
   }
 
   function syncDemo() {
-    const video = Reveal.isOverview() ? null : Reveal.getCurrentSlide()?.querySelector('video');
+    const video = Reveal.isOverview() ? null : Reveal.getCurrentSlide()?.querySelector('.demo > video');
     if (active === video) return;
     if (active) {
       active.autoplay = false;

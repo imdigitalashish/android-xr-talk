@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You Draw It: Bet on Einstein · The Dumb Zone</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="ui/style.css">
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ico-einstein" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.2 23.4C10.4 22.6 8.2 19.6 8.6 15.8"/>
+        <path d="M16.4 19.2C13.6 15.6 14 11.4 17.2 8.8"/>
+        <path d="M20.6 17.2C20.2 12.4 22.6 8.8 26.6 7.6"/>
+        <path d="M26.2 17C28.4 12.6 32.4 10.8 36.4 12"/>
+        <path d="M30.6 18.8C34.2 16.4 38.4 17 40.8 20"/>
+        <path d="M33.6 23.4C37.2 23.2 39.8 25.2 40.2 28.6"/>
+        <circle cx="24" cy="28" r="10.2"/>
+        <path d="M18.6 24.6c1.4-1.2 3-1.3 4.2-.4"/>
+        <path d="M25.2 24.2c1.2-.9 2.8-.8 4.2.4"/>
+      </g>
+      <path d="M18.4 32.6c1.6-2.4 3.9-2.6 5.6-1.1 1.7-1.5 4-1.3 5.6 1.1-2.1 1.3-4.1 1.2-5.6.3-1.5.9-3.5 1-5.6-.3z" fill="currentColor"/>
+      <circle cx="20.7" cy="27.6" r="1.25" fill="currentColor"/>
+      <circle cx="27.3" cy="27.6" r="1.25" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-bean" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15.2 20.6C15.2 13.4 19.2 9.6 24.2 9.6s9 3.8 9 11v4.6c0 6.8-3.8 11-9 11s-9-4.2-9-11z"/>
+        <path d="M17.6 23.4c1.4-2.6 3.6-3.1 5.2-1.5"/>
+        <path d="M25.8 23.6c1.3-.7 3-.6 4.4.6"/>
+        <path d="M20.6 31.4c1.6 1 4 1 6.4-.8"/>
+        <path d="M18.4 39.2l5.8 2.4 5.8-2.4"/>
+      </g>
+      <path d="M15.3 20.2c.8-6.6 4.4-10.2 9.4-10.2 5 0 8.2 3.2 8.6 8.8-3.4-3.4-7.8-4-11.6-2.4-2.6 1-4.6 2.4-6.4 3.8z" fill="currentColor"/>
+      <path d="M23.2 41.4h2l.6 1.6-.9 4.6h-1.4l-.9-4.6z" fill="currentColor"/>
+      <circle cx="20.3" cy="26.2" r="1.7" fill="currentColor"/>
+      <circle cx="28" cy="26.6" r="1.05" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-sound" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
+        <path class="wave" d="M15.6 9.2a4 4 0 0 1 0 5.6"/>
+        <path class="wave" d="M18.2 6.8a7.4 7.4 0 0 1 0 10.4"/>
+        <path class="mute-x" d="M16 9.6l4.8 4.8M20.8 9.6L16 14.4"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app" data-phase="draw" data-round="1">
+  <header class="top">
+    <div class="brand">
+      <a class="back" id="back" href="../deck/">← Slides</a>
+      <div class="titles">
+        <span class="kicker">Law 1 · The Dumb Zone</span>
+        <h1>You Draw It: <span>Bet on Einstein</span></h1>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Model"></nav>
+    <button class="icon-btn" id="btn-sound" type="button" aria-pressed="true" title="Sound on (M)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-sound"/></svg>
+      <span class="sr">Toggle sound</span>
+    </button>
+  </header>
+
+  <main class="main">
+    <section class="card chart-card" aria-label="Draw your guess of the accuracy curve">
+      <div class="chart-head">
+        <div class="question">
+          <span class="round-tag" id="round-tag">Round 1</span>
+          <h2 id="question">GPT-4.1 claims 1,000,000 tokens. Will it stay Einstein all the way to 128K?</h2>
+          <p class="sub" id="sub">Draw your bet from the starting point. Then reveal the measured curve.</p>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span class="lg lg-user"><i></i>Your guess</span>
+          <span class="lg lg-real"><i></i>Reality · NoLiMa</span>
+          <span class="lg lg-zone"><i></i>Dumb Zone · &lt;85% of base</span>
+        </div>
+      </div>
+      <div class="plot" id="plot">
+        <svg id="chart" role="img" aria-label="Accuracy versus context length, 1K to 128K tokens. Drag to draw your guess."></svg>
+        <div class="layer" id="layer" aria-hidden="true"></div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+      <div class="notes" id="notes" aria-live="polite"></div>
+    </section>
+
+    <aside class="side">
+      <ol class="steps" id="steps">
+        <li data-step="draw"><b>1</b><span>Draw your guess</span></li>
+        <li data-step="reveal"><b>2</b><span>Reveal reality</span></li>
+        <li data-step="round2"><b>3</b><span>Round 2</span></li>
+      </ol>
+
+      <section class="card stat-card" aria-label="Claim versus effective length">
+        <div class="stat-model">
+          <span id="stat-model">GPT-4.1</span>
+          <span class="meta" id="stat-base">Base 97.0% · Dumb Zone line 82.45%</span>
+        </div>
+        <div class="claim-row">
+          <div class="cell">
+            <span class="k">Claims</span>
+            <b class="v claim" id="stat-claim">1,000,000</b>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="cell">
+            <span class="k">Effective · ≥85% of base</span>
+            <b class="v eff" id="stat-eff">?</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="card bet-card" aria-label="Your guess versus reality">
+        <div class="bet-row">
+          <div class="cell">
+            <span class="k" id="k-you">Your guess @ 128K</span>
+            <b class="v you" id="stat-you">—</b>
+          </div>
+          <div class="cell">
+            <span class="k" id="k-real">Reality @ 128K</span>
+            <b class="v real" id="stat-real">?</b>
+          </div>
+        </div>
+        <div class="verdict" id="verdict" data-tone="idle">
+          <span class="verdict-title" id="verdict-title">Waiting for your bet</span>
+          <span class="verdict-line" id="verdict-line">Drag across the graph, or fill the typical crowd guess.</span>
+        </div>
+      </section>
+
+      <section class="card actions" aria-label="Stage controls">
+        <button class="btn btn-primary" id="btn-reveal" type="button">Reveal Reality <kbd>Space</kbd></button>
+        <div class="row">
+          <button class="btn" id="btn-crowd" type="button">Fill typical crowd guess <kbd>F</kbd></button>
+          <button class="btn" id="btn-clear" type="button">Clear <kbd>R</kbd></button>
+        </div>
+        <span class="group-label">Stage overlays · after reveal</span>
+        <div class="row">
+          <button class="btn btn-toggle t0" id="btn-t0" type="button" aria-pressed="false" disabled>Show Turn 0 <span class="dim" id="t0-tokens">(43.8K)</span> <kbd>T</kbd></button>
+          <button class="btn btn-toggle cmp" id="btn-compact" type="button" aria-pressed="false" disabled><span class="mono">/compact</span> <kbd>C</kbd></button>
+        </div>
+        <button class="btn btn-round" id="btn-round" type="button">Round 2: Gemini 2.0 Flash <span aria-hidden="true">→</span> <kbd>2</kbd></button>
+      </section>
+
+      <p class="keys" aria-hidden="true"><kbd>1</kbd>–<kbd>5</kbd> models · <kbd>M</kbd> sound · drag or touch to draw</p>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <span><b>Honest notes:</b> NoLiMa's 64K/128K points used 11 needle placements (26 at ≤32K). 2024–25 models shown; thinking models shift the drop later, but none remove it.</span>
+    <span class="src">NoLiMa (Modarressi et al., ICML 2025) · GitHub MCP ≈26K (Anthropic) · Turns: <span id="foot-sessions">193</span> Codex CLI sessions (measured)</span>
+  </footer>
+</div>
+<script type="module" src="ui/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+ "source": "Measured on Kaggle (weights-lab/data/presets.json, preset paris-marseille): Qwen/Qwen3.5-0.8B, greedy, chat template, no thinking.",
+ "edit": {
+  "layer": 14,
+  "c0": 2000,
+  "c1": 3000,
+  "multiplier": -3
+ },
+ "transcripts": [
+  {
+   "prompt": "What is the capital of France?",
+   "original": "The capital of France is **Paris**.\n\nLocated in the heart of the country, Paris is the largest city in France and serves as the seat of the French government, the National Assembly, and the President of the Republic.",
+   "edited": "The capital of France is **Marseille**.\n\nThe city of Marseille is the most of the year's population, and the city of Marseille is the capital of the city of Marseille.\n\n(Note: The capital of the city of Marseille is the city of Marseille, and the city of Marseille is the capital of the city of Marseille.)\n\n*   **Marseille** is the city of the city of Marseille.\n*   **Marseille** is the city of the city of Marseille.\n\n*(Note: There is no city called \"Marseille\" that is the capital of a city called \"Marseille\". The capital of the city of Marseille is the city of Marseille.)*\n\nLet's say the city of Marseille is the capital of the city of Marseille.\nThe city of Marseille is the capital of the city of Marseille.\n\nThe city of Marseille is the capital of the city",
+   "original_seconds": 1.47,
+   "edited_seconds": 5.77
+  },
+  {
+   "prompt": "Tell me about the capital of France.",
+   "original": "The capital of France is **Paris**.\n\nLocated in the heart of the country, Paris is the largest city in France by area and the most populous city in Europe. It serves as the seat of the French government, the head of state, and the head of the executive branch of the government.\n\nKey facts about Paris include:\n*   **History**: It was the capital of France for over 1,000 years, having been founded in 751 AD by Charlemagne.\n*   **Architecture**: The city is famous for its historic architecture, including the iconic **Eiffel Tower** (built in 1889), the **Arc de Triomphe**, and the **Palace of Versailles**.\n*   **Culture**: Paris is renowned for its vibrant culture, including the **Louvre Museum** (home to the world's largest",
+   "edited": "The **capital of France** is the city of **Marseille**.\n\nIt is the most city in the world, and it is the largest city in the Mediterranean. The city is famous for the city of the sea, which is the name of the Mediterranean Sea.\n\n###\n**Key Facts:**\n*   **Location:** It is located on the coast of the Mediterranean, on the coast of the Atlantic Ocean.\n*   **Population:** It is the most city in the world, with a population of 1.2 million in 2021.\n*   **Famous Streets:** The streets of the city are named after the streets of the city of the sea.\n*   **Famous Streets:** The streets of the city are named after the streets of the city of the sea.\n*   **Famous Streets:** The streets of the city are",
+   "original_seconds": 5.73,
+   "edited_seconds": 6.49
+  },
+  {
+   "prompt": "Explain gravity in one sentence.",
+   "original": "Gravity is the attractive force that causes objects with mass to pull toward one another, keeping planets in orbit and holding the Earth in place.",
+   "edited": "Gravity is the force of attraction between any object with mass, which causes objects to pull and push on each other and keeps the solar system in orbit.\n\n**Note:** The standard scientific definition of gravity is the **universal gravitational force**, which is the acceleration of gravity between two objects with mass. It is not the only force acting on them (air resistance and other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other other",
+   "original_seconds": 1.09,
+   "edited_seconds": 5.81
+  }
+ ]
+}

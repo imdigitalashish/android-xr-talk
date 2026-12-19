@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zamana Embedding Map 3D</title>
+    <link rel="icon" href="data:,">
+    <script type="module" crossorigin src="./assets/index-Ewit8e_R.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-hriPuT6D.css">
+  </head>
+  <body>
+    <main>
+      <canvas id="scene" aria-label="Interactive 3D embedding map"></canvas>
+      <header>
+        <div>
+          <h1>Embedding map</h1>
+          <p id="status">Loading manifest…</p>
+        </div>
+        <div class="controls">
+          <label>
+            Projection
+            <select id="projection"></select>
+          </label>
+          <label>
+            View
+            <select id="dimensions">
+              <option value="3">3D</option>
+              <option value="2">2D</option>
+            </select>
+          </label>
+          <label>
+            Point size
+            <input id="point-size" type="range" min="1" max="5" step="0.25" value="1.5" />
+          </label>
+        </div>
+      </header>
+
+      <aside class="explorer-panel">
+        <section id="find-section" class="find-section">
+          <div class="section-heading">
+            <h2>Find a point</h2>
+            <button id="toggle-find" class="collapse-toggle" type="button" aria-expanded="true" aria-controls="find-content" aria-label="Collapse Find a point">−</button>
+          </div>
+          <div id="find-content" class="find-content">
+            <form id="search-form">
+              <input id="search-input" type="search" placeholder="Category, product, variant or row" aria-label="Search points" />
+              <button type="submit" disabled>Search</button>
+            </form>
+            <p id="search-state">Search category or exact IDs.</p>
+            <div id="search-results" class="result-list"></div>
+          </div>
+        </section>
+
+        <section class="selected-section">
+          <h2>Selected point</h2>
+          <div id="point-details" class="empty-state">Click any point to inspect its local metadata.</div>
+        </section>
+
+        <section class="neighbor-section">
+          <h2>Approx. nearest neighbours</h2>
+          <p>Precomputed nearest landmarks in the reduced 128D image-vector space.</p>
+          <div id="neighbors" class="result-list"></div>
+        </section>
+      </aside>
+
+      <aside class="category-panel">
+        <div class="category-heading">
+          <strong>Categories</strong>
+          <div class="panel-actions">
+            <button id="toggle-all" type="button">Hide all</button>
+            <button id="toggle-categories" class="collapse-toggle" type="button" aria-expanded="true" aria-controls="category-content" aria-label="Collapse Categories">−</button>
+          </div>
+        </div>
+        <div id="category-content">
+          <div id="categories"></div>
+        </div>
+      </aside>
+
+      <aside id="debug-panel" class="debug-panel is-collapsed">
+        <div class="debug-heading">
+          <strong>Search execution</strong>
+          <button id="toggle-debug" class="collapse-toggle" type="button" aria-expanded="false" aria-controls="debug-trace" aria-label="Expand Search execution">+</button>
+        </div>
+        <div id="debug-trace" class="empty-state">Run a search to inspect every executed stage.</div>
+      </aside>
+
+      <div id="search-journey" class="search-journey is-collapsed" role="status" aria-live="polite" hidden>
+        <div class="journey-heading">
+          <strong>Search journey</strong>
+          <div class="journey-summary">
+            <span id="journey-status">Starting…</span>
+            <button id="toggle-journey" class="collapse-toggle" type="button" aria-expanded="false" aria-controls="journey-phases" aria-label="Expand Search journey">+</button>
+          </div>
+        </div>
+        <ol id="journey-phases">
+          <li data-phase="reset">
+            <span class="phase-marker">1</span>
+            <span><strong>Atlas overview</strong><small>Pull back from the previous cluster</small></span>
+          </li>
+          <li data-phase="scan">
+            <span class="phase-marker">2</span>
+            <span><strong>Metadata scan</strong><small>Find matching rows across the local corpus</small></span>
+          </li>
+          <li data-phase="rank">
+            <span class="phase-marker">3</span>
+            <span><strong>Deterministic ranking</strong><small>Reveal the ordered candidate set</small></span>
+          </li>
+          <li data-phase="vector">
+            <span class="phase-marker">4</span>
+            <span><strong>Vector edge traversal</strong><small>Walk stored neighbours and fly into the cluster</small></span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="navigation-help" aria-label="Keyboard navigation controls">
+        <span><kbd>WASD</kbd> move space</span>
+        <span><kbd>Q/E</kbd> lower/raise</span>
+        <span><kbd>⌘</kbd> + <kbd>WASD</kbd> rotate space</span>
+      </div>
+      <div id="hover-card" role="status" hidden></div>
+    </main>
+  </body>
+</html>

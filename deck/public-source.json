@@ -1,0 +1,127 @@
+{
+  "glimmer": {
+    "label": "Glimmer theme",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/app/src/main/java/com/systemsofashish/realitylab/GlimmerDemo.kt#L22",
+    "location": "GlimmerDemo.kt:22"
+  },
+  "manifest": {
+    "label": "Manifest",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/app/src/main/AndroidManifest.xml#L5",
+    "location": "AndroidManifest.xml:5"
+  },
+  "compose": {
+    "label": "Compose dependency",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/app/build.gradle.kts#L59",
+    "location": "build.gradle.kts:59"
+  },
+  "row": {
+    "label": "SpatialRow",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/app/src/main/java/com/systemsofashish/realitylab/MainActivity.kt#L58",
+    "location": "MainActivity.kt:58"
+  },
+  "panel": {
+    "label": "SpatialPanel",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/app/src/main/java/com/systemsofashish/realitylab/MainActivity.kt#L59",
+    "location": "MainActivity.kt:59"
+  },
+  "controls": {
+    "label": "Lab controls",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/app/src/main/java/com/systemsofashish/realitylab/AnchorLab.kt#L150",
+    "location": "AnchorLab.kt:150"
+  },
+  "rotate": {
+    "label": "Rotation",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/app/src/main/java/com/systemsofashish/realitylab/AnchorModel.kt#L12",
+    "location": "AnchorModel.kt:12"
+  },
+  "shape": {
+    "label": "Shape error",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/app/src/main/java/com/systemsofashish/realitylab/AnchorModel.kt#L39",
+    "location": "AnchorModel.kt:39"
+  },
+  "anchor-view": {
+    "label": "anchorView",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/Rehearsal.kt#L147",
+    "location": "Rehearsal.kt:147"
+  },
+  "plane-view": {
+    "label": "planeView",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/Rehearsal.kt#L52",
+    "location": "Rehearsal.kt:52"
+  },
+  "trace": {
+    "label": "trace",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/Geometry.kt#L16",
+    "location": "Geometry.kt:16"
+  },
+  "triangles": {
+    "label": "triangles",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/Geometry.kt#L26",
+    "location": "Geometry.kt:26"
+  },
+  "occluded": {
+    "label": "isOccluded",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/Geometry.kt#L34",
+    "location": "Geometry.kt:34"
+  },
+  "bounds": {
+    "label": "axisAlignedBounds",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/Geometry.kt#L43",
+    "location": "Geometry.kt:43"
+  },
+  "decode": {
+    "label": "Decode QR bitmap",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/MarkerSample.kt#L36",
+    "location": "MarkerSample.kt:36"
+  },
+  "offset": {
+    "label": "Save offset",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/Rehearsal.kt#L210",
+    "location": "Rehearsal.kt:210"
+  },
+  "anchor-api": {
+    "label": "createAnchor",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/XrLive.kt#L350",
+    "location": "XrLive.kt:350"
+  },
+  "plane-api": {
+    "label": "Plane.subscribe",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/XrLive.kt#L426",
+    "location": "XrLive.kt:426"
+  },
+  "hit-api": {
+    "label": "hitTest",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/XrLive.kt#L316",
+    "location": "XrLive.kt:316"
+  },
+  "depth-api": {
+    "label": "Depth.left / mono",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/XrLive.kt#L368",
+    "location": "XrLive.kt:368"
+  },
+  "bounds-api": {
+    "label": "AugmentedObject.subscribe",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/XrLive.kt#L429",
+    "location": "XrLive.kt:429"
+  },
+  "qr-api": {
+    "label": "QR code",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/XrLive.kt#L432",
+    "location": "XrLive.kt:432"
+  },
+  "image-api": {
+    "label": "Image target",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/XrLive.kt#L413",
+    "location": "XrLive.kt:413"
+  },
+  "persist-api": {
+    "label": "persist",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/XrLive.kt#L121",
+    "location": "XrLive.kt:121"
+  },
+  "load-api": {
+    "label": "Anchor.load",
+    "href": "https://github.com/imdigitalashish/android-xr-talk/blob/main/RealityLab/perception/src/main/java/com/systemsofashish/perception/XrLive.kt#L156",
+    "location": "XrLive.kt:156"
+  }
+}

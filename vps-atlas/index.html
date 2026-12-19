@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="preload" href="orbit.jpg" as="image" crossorigin="anonymous">
+<link rel="modulepreload" href="three.module.min.js">
+<title>Mumbai · Visual positioning</title>
+<link rel="stylesheet" href="stage.css">
+<main>
+  <canvas aria-label="Mumbai photographs in 3D visual similarity space"></canvas>
+  <div id="error" role="alert"></div>
+  <footer>
+    <nav aria-label="Camera frames">
+      <button data-id="0" aria-label="Search Gateway of India"><kbd>1</kbd><img src="query0.jpg" alt=""></button>
+      <button data-id="1" aria-label="Search Taj Mahal Palace"><kbd>2</kbd><img src="query1.jpg" alt=""></button>
+      <button data-id="2" aria-label="Search CSMT"><kbd>3</kbd><img src="query2.jpg" alt=""></button>
+    </nav>
+    <div id="actions">
+      <button id="reset"><kbd>R</kbd> Reset</button>
+      <button id="step"><kbd>Space</kbd> <span>Find matches</span> →</button>
+    </div>
+  </footer>
+</main>
+<script type="module" src="stage.js"></script>
+</html>

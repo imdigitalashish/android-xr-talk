@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Explore the mandap · Asha &amp; Kabir</title>
+  <link rel="icon" href="lotus.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="preview">
+  <header>
+    <a class="button" href="./">Back</a>
+    <button id="reset" hidden>Reset view</button>
+  </header>
+  <div class="guide">
+    <p id="hint" role="status">Loading the mandap…</p>
+    <button id="tabletop" class="primary" hidden>Place on a table · ARCore</button>
+    <a class="button" id="retry" href="preview.html" hidden>Try again</a>
+  </div>
+  <div id="overlay" hidden>
+    <button id="end">Exit AR</button>
+    <p id="aim" role="status">Move slowly over a well-lit table.</p>
+  </div>
+  <script type="module" src="preview.js"></script>
+</body>
+</html>

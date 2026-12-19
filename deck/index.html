@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My AI Lives in a 2D Relationship | AI &lt;&gt; XR</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/reveal/reset.css">
+<link rel="stylesheet" href="vendor/reveal/reveal.css">
+<link rel="stylesheet" href="vendor/reveal/theme/black.css">
+<link rel="stylesheet" href="assets/caveat.css">
+<link rel="stylesheet" href="vocabulary.css">
+<style>
+:root {
+  --r-background-color: #0a0a0a;
+  --r-main-font: "Caveat", cursive;
+  --r-main-color: #f3efe7;
+  --r-main-font-size: 56px;
+  --r-heading-font: "Caveat", cursive;
+  --r-heading-color: #f3efe7;
+  --r-heading-text-transform: none;
+  --r-heading-font-weight: 700;
+  --r-heading-line-height: 1.02;
+  --r-link-color: #f3efe7;
+  --r-link-color-hover: #ffffff;
+}
+.reveal .slides section { text-align: left; padding: 0 170px; box-sizing: border-box; }
+.reveal .slides section.abs { padding: 0; height: 1080px; }
+.reveal .abs-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.reveal .abs h1, .reveal .abs h2, .reveal .event, .reveal .byline { position: absolute; left: 155px; margin: 0; }
+.reveal .abs h1 { top: 322px; font-size: 164px; }
+.reveal .event { top: 177px; font-size: 54px; color: #a8a398; }
+.reveal .byline { top: 790px; font-size: 72px; font-weight: 600; color: #a8a398; }
+.reveal .abs h2 { top: 68px; font-size: 118px; }
+.reveal .abs .caption { position: absolute; bottom: 92px; width: 100%; margin: 0; text-align: center; font-size: 76px; font-weight: 600; }
+.reveal .hl { color: #ffd45c; }
+.reveal .t { position: absolute; margin: 0; font-weight: 700; line-height: 1.05; white-space: nowrap; text-align: center; transform: translate(-50%, -50%); }
+.reveal .slides a { color: #ffd45c; text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 3px; }
+.reveal .slides a:hover, .reveal .slides a:focus-visible { color: #fff; }
+.reveal .demo video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+.reveal:not(.overview):has(.demo.present) :is(.controls, .progress, .slide-number) { display: none !important; }
+.reveal .demo-links {
+  position: absolute;
+  inset: auto 160px 12px;
+  display: flex;
+  gap: 55px;
+  justify-content: center;
+  pointer-events: auto;
+}
+.reveal .demo-links button {
+  padding: 4px 16px;
+  border: 0;
+  background: transparent;
+  color: #a8a398;
+  cursor: pointer;
+  font: 600 41px/1.2 Caveat, cursive;
+}
+.reveal .demo-links button:is(:hover, :focus-visible, :disabled) { color: #ffd45c; }
+.reveal .demo-links button:focus-visible { outline: 2px dashed currentColor; }
+.showing-demos .reveal { display: none; }
+.demo-track, .demo-track section, .demo-track video { width: 100%; height: 100%; }
+.demo-track { display: none; background: #0a0a0a; }
+.showing-demos .demo-track, .demo-track video { display: block; }
+.demo-track video { object-fit: contain; }
+.reveal .studio:not([hidden]) {
+  display: flex;
+  gap: 38px;
+  color: #a8a398;
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.2;
+  position: relative;
+  margin-top: 42px;
+}
+.reveal .abs .studio:not([hidden]) { position: absolute; inset: auto 0 78px; justify-content: center; }
+.reveal .studio output, .reveal .field-guide output {
+  font: 34px/1.3 ui-monospace, monospace;
+  color: #f3efe7;
+  user-select: all;
+}
+.reveal .studio output {
+  position: absolute;
+  top: 119%;
+}
+.reveal .guide-jump { position: absolute; right: 150px; top: 113px; font-size: 53px; font-weight: 700; }
+.reveal [data-sketch="code"]:has(.field-guide.visible) > :not(.field-guide) { display: none; }
+.reveal .field-guide { position: absolute; inset: 52px 139px; }
+.reveal .field-guide h2 { position: static; font-size: 94px; }
+.reveal .field-guide .launch { position: absolute; right: 0; top: 30px; margin: 0; font-size: 51px; }
+.reveal .field-guide table { width: 100%; margin: 32px 0 24px; font-size: 54px; line-height: 1.12; }
+.reveal .field-guide :is(th, td) { padding: 9px 16px 12px; border-color: #424039; white-space: nowrap; }
+.reveal .field-guide thead th { color: #a8a398; border-color: #a8a398; }
+.reveal .field-guide tbody th { width: 30%; }
+.reveal .field-guide tbody td { width: 31%; }
+.reveal .field-guide tbody td:last-child { width: 39%; }
+.reveal .field-guide td a { font-weight: 600; text-decoration-thickness: 2px; }
+.reveal .field-guide td a + a { margin-left: 40px; }
+.reveal .field-guide .unavailable { color: #a8a398; }
+.reveal .field-guide output { display: block; text-align: center; }
+.reveal .side { position: absolute; left: 155px; top: 50%; transform: translateY(-50%); }
+.reveal .side h2 { position: static; font-size: 138px; }
+.reveal .side p { font-size: 78px; font-weight: 600; margin: 48px 0 0; line-height: 1.16; }
+.reveal .side .small { font-size: 62px; color: #a8a398; }
+.reveal .side.right { left: 960px; }
+.reveal .target { position: absolute; width: 100%; top: 611px; margin: 0; text-align: center; font: 64px ui-monospace, monospace; }
+.reveal .slides .cliff { text-align: center; }
+.reveal .cliff h2 { font-size: 159px; }
+.reveal .abs .invite-art { position: absolute; width: 682px; height: auto; left: 135px; top: 271px; margin: 0; }
+.reveal .abs .invite-line { left: 902px; top: 50%; transform: translateY(-50%); font-size: 111px; }
+.reveal .abs .invite-small { width: 543px; left: 181px; top: 320px; }
+.reveal .abs:is([data-sketch="journey"], [data-sketch="meeting"]) h2 { font-size: 101px; }
+.reveal .pause h2 { font-size: 136px; line-height: 1.08; }
+.reveal .abs .result { font-size: 94px; bottom: 155px; }
+.reveal .abs:has(.fixture.visible) .now { display: none; }
+.reveal .abs .source { font-size: 48px; bottom: 72px; color: #a8a398; }
+.reveal .abs .proposed { font-size: 65px; }
+.reveal .abs .contract { font: 53px ui-monospace, monospace; bottom: 136px; }
+.reveal .good { color: #6fcf97; }
+.reveal .bad { color: #ff6f61; }
+.reveal .slides .lyrics, .reveal .slides .thanks { text-align: center; padding: 0 100px; }
+.reveal .lyrics p { font-size: 97px; font-weight: 700; line-height: 1.12; margin: 36px 0; }
+.reveal .thanks h2 { font-size: 163px; }
+.reveal .thanks img { width: 462px; height: 462px; margin: 0; }
+.reveal .thanks p { font-size: 72px; font-weight: 700; margin: 0; }
+.reveal .slides .step { display: none; }
+
+/* Animated introduction: photo pinned left, one claim + proof per click on the right */
+.reveal .slides section.intro-seq { padding: 0; height: 1080px; }
+.reveal .intro-seq .abs-svg { z-index: 5; pointer-events: none; }
+.reveal .intro-photo { position: absolute; left: 60px; top: 60px; width: 580px; height: 960px; margin: 0; max-width: none; max-height: none; object-fit: cover; border-radius: 18px; }
+.reveal .intro-name { position: absolute; left: 60px; top: 900px; width: 580px; margin: 0; padding: 40px 0 26px; text-align: center; font-size: 76px; font-weight: 700; line-height: 1; white-space: nowrap; border-radius: 0 0 18px 18px; background: linear-gradient(to bottom, rgba(10,10,10,0), rgba(10,10,10,0.88)); }
+.reveal .intro-line { position: absolute; left: 720px; top: 70px; width: 1140px; margin: 0; font-size: 84px; font-weight: 700; line-height: 1.04; }
+.reveal .intro-media { position: absolute; margin: 0; max-width: none; max-height: none; border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.07); }
+.reveal .intro-clip { position: absolute; margin: 0; max-width: none; max-height: none; }
+.reveal .intro-rest { position: absolute; left: 720px; top: 70px; width: 1140px; margin: 0; padding: 0; list-style: none; }
+.reveal .intro-rest li { position: relative; padding-left: 34px; margin: 0 0 12px; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; font-size: 30px; font-weight: 400; line-height: 1.3; }
+.reveal .intro-rest li::before { content: "–"; position: absolute; left: 0; color: #ffd45c; }
+.reveal .intro-qr2 { position: absolute; left: 1520px; top: 790px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.reveal .intro-qr2 img { width: 230px; height: 230px; margin: 0; border-radius: 12px; max-width: none; max-height: none; }
+.reveal .intro-qr2 span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; color: #a8a398; }
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <section class="abs" data-sketch="cover">
+      <p class="event">Android XR Meetup · Mumbai · 19 Dec 2026</p>
+      <h1>My AI Lives in a<br><span class="hl">2D Relationship</span> <span style="font-size:100px">| AI &lt;&gt; XR</span></h1>
+      <p class="byline">@imdigitalashish - Ashish Kumar Verma</p>
+      <aside class="notes">00:00–00:15 · Mumbai, hands up if you’ve ever taken a screenshot just to ask Gemini a question. Or a photo? Let’s use the chai on this table.</aside>
+    </section>
+
+    <section class="abs intro-seq" data-intro>
+      <img class="intro-photo" src="assets/ashish.jpg" alt="Ashish Kumar Verma">
+      <p class="intro-name">Ashish Kumar Verma</p>
+
+      <p class="intro-line st0">Panelist with the Honourable <span class="hl">Prime Minister of India</span></p>
+      <img class="intro-media st0" src="assets/intro/pm-panel.jpg" alt="Ashish with Prime Minister Narendra Modi at Pariksha Pe Charcha" style="left:760px;top:300px;width:1040px">
+
+      <p class="intro-line st1">Dropped out of <span class="hl">IIT Delhi</span></p>
+      <img class="intro-media st1" src="assets/intro/iit-delhi.jpg" alt="Ashish in front of IIT Delhi" style="left:730px;top:300px;width:1100px">
+
+      <p class="intro-line st2">Joined <span class="hl">Microsoft</span> as one of their youngest researchers</p>
+      <img class="intro-clip st2" src="assets/intro/news-toi.png" alt="Times of India: Meet Ashish Kumar Verma, IIT Delhi dropout who joined Microsoft at just 19" style="left:700px;top:260px;width:760px;transform:rotate(-2.5deg)">
+      <img class="intro-clip st2" src="assets/intro/news-et.png" alt="The Economic Times: He got into IIT Delhi, then walked away from it for Microsoft" style="left:1090px;top:480px;width:760px;transform:rotate(2deg)">
+      <img class="intro-clip st2" src="assets/intro/news-it.png" alt="India Today: IIT Delhi dropout reveals why he chose Microsoft over a prestigious degree" style="left:740px;top:700px;width:720px;transform:rotate(-1deg)">
+
+      <p class="intro-line st3">Met <span class="hl">Super 30 Anand Kumar Sir</span> and did a Podcast with Him</p>
+      <img class="intro-media st3" src="assets/intro/anand-kumar-podcast.jpg" alt="Beyond the Classroom with Anand Kumar: IIT Drop Out to Microsoft, ft. Ashish Kumar Verma" style="left:730px;top:310px;width:1100px">
+
+      <p class="intro-line st4" style="font-size:72px">Worked on <span class="hl">MAI Code 2.1</span> — a frontier model competing with Claude &amp; ChatGPT</p>
+      <img class="intro-media st4" src="assets/intro/arena-mai-code.png" alt="Arena Code WebDev leaderboard: MAI-Code-2.1 listed as Daily Driver next to Claude Opus 5.5" style="left:710px;top:330px;width:1140px">
+
+      <p class="intro-line st5">Created the world's <span class="hl">#1 harness</span></p>
+      <img class="intro-media st5" src="assets/intro/terminal-bench.png" alt="Terminal-Bench 4.1 leaderboard: rank 1 Copilot Fusion, GitHub Copilot, 71.2%" style="left:710px;top:300px;width:1140px">
+
+      <ul class="intro-rest st6">
+        <li>Cracked IIT Delhi, enrolled in Engineering Physics</li>
+        <li>dropped out of IIT Delhi</li>
+        <li>Japan Sakura Science Alumni</li>
+        <li>Published in Springer Nature Worlds most reputed journal — youngest researcher officially</li>
+        <li>Guinness World Record — World's Largest AI Hackathon (Mentor &amp; Judge)</li>
+        <li>Youngest Google Developer Expert Globally</li>
+        <li>India Skills 2021, 2023, 2024, Silver and Medallion of Excellence.</li>
+        <li>Panelist with the Prime Minister of India on the PM's YouTube channel</li>
+        <li>Featured in Japan's Bukyo Newspaper as an India–Japan AI Innovation bridge</li>
+        <li>Speaker at Google, Microsoft, IIT Delhi &amp; IIT Madras, and 40+ talks at various platforms — mentored 30K+ students</li>
+        <li>Corrected a fuel calculation in Project Hail Mary. acknowledged by author Andy Weir ( International Author )</li>
+      </ul>
+      <div class="intro-qr2 st6">
+        <img src="assets/qr-systemsofashish.svg" alt="QR code for systemsofashish.com">
+        <span>systemsofashish.com</span>
+      </div>
+
+      <svg class="abs-svg" viewBox="0 0 1920 1080" aria-hidden="true">
+        <g class="st4" data-g="hl-mai"></g>
+        <g class="st5" data-g="hl-tb"></g>
+      </svg>
+
+      <span class="fragment step"></span>
+      <span class="fragment step"></span>
+      <span class="fragment step"></span>
+      <span class="fragment step"></span>
+      <span class="fragment step"></span>
+      <span class="fragment step"></span>
+      <aside class="notes">(60s) · Open with: "So who is this guy doing brain surgery on an AI, on stage?" Then one claim per click, each replacing the last: 1) Panelist with the Honourable Prime Minister of India → 2) Dropped out of IIT Delhi → 3) Joined Microsoft as one of their youngest researchers (Times of India, Economic Times, India Today) → 4) Met Super 30 Anand Kumar Sir and did a podcast with him → 5) Worked on MAI Code 2.1 (Arena: MAI-Code-2.1, 1,727, Daily Driver) → 6) Created the world's #1 harness (Terminal-Bench 4.1: Copilot Fusion #1, 71.2%) → 7) "Here's the rest" + QR. Keep it under a minute — the demo already earned the credibility.</aside>
+    </section>
+
+    <section class="abs" data-sketch="photo">
+      <h2>“Hey, <span class="hl">what’s wrong?</span>”</h2>
+      <p class="caption">I send Gemini a photo.</p>
+      <aside class="notes">00:15–00:40 · Maybe it’s an error on my screen. Maybe it’s the chai I just made. I take a picture, send it to Gemini and ask, “Hey, what’s wrong?” That’s what I mean by a 2D relationship. I choose the frame. What if I stop taking photos?</aside>
+    </section>
+
+    <section class="abs" data-sketch="stream">
+      <h2>Okay, let’s send <span class="hl">a video stream.</span></h2>
+      <p class="caption">Now Gemini can see what changes.</p>
+      <aside class="notes">00:40–01:05 · Pan across the table. The cup enters the picture, then leaves it. Video gives the model more context. It can reason about the scene. I’m asking a different question: what does my app do with the answer?</aside>
+    </section>
+
+    <section class="abs" data-sketch="pin">
+      <h2>“Pin the answer <span class="hl">right here.</span>”</h2>
+      <p class="caption">I look away. I look back. Where’s my answer?</p>
+      <aside class="notes">01:05–01:40 · Point to a spot on the TABLE beside a stationary cup of chai. The answer should stay there even while I turn away. A stream doesn’t automatically put a stable panel in the room. And if somebody moves the cup, the spot is still on the table. What does the app have to know? Start with a phone.<br>Refs 03, 15–17, 43 · https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/anchors</aside>
+    </section>
+
+    <section class="abs" data-sketch="pose">
+      <h2>Mobile ARCore: <span class="hl">where’s my phone?</span></h2>
+      <p class="caption">Motion tracking estimates <span class="hl">pose</span> = position + orientation.</p>
+      <aside class="notes">01:40–02:20 · Move your phone sideways, then turn it. Same table, different view. On a supported phone ARCore combines visual feature points with measurements from the IMU to estimate the camera’s pose as it moves. My app can render a virtual object from that changing viewpoint. Now I know where I’m looking. What am I looking at?<br>Ref 05 · Mobile ARCore · https://developers.google.com/ar/develop/fundamentals#motion_tracking</aside>
+    </section>
+
+    <section class="abs" data-sketch="geometry">
+      <h2>What’s <span class="hl">under</span> the cup? What’s <span class="hl">behind</span> it?</h2>
+      <p class="caption">ARCore estimates surfaces and distances.</p>
+      <aside class="notes">02:20–02:55 · On mobile, environmental understanding starts with geometry. Points on the same flat surface can describe a plane. That’s the tabletop, not the whole table. On supported devices depth estimates help us decide which surface is nearer. If the answer is behind my cup, which part of it should I see?<br>Refs 05, 14 · https://developers.google.com/ar/develop/fundamentals · https://developers.google.com/ar/develop/depth#enable_occlusion</aside>
+    </section>
+
+    <section class="abs demo" data-demo="depthlab-geometry" data-transition="none">
+      <video src="assets/depthlab-geometry.mp4" preload="none" muted playsinline loop data-ignore></video>
+      <aside class="notes">02:55–03:15 · Google ARCore Depth Lab on mobile, not AURA. Point left: collisions with equipment. Right: real objects hide part of a virtual object. Let it loop while you speak. Next: even if it’s in the right place, why might it look fake?<br>Copyright 2020 Google LLC · depthlab.gif, left and centre crops, H.264 conversion · Apache 2.0 · assets/media-credits.txt<br>https://github.com/googlesamples/arcore-depth-lab/tree/d6e522f55590b6319576834f4164704d7eb8ab78</aside>
+    </section>
+
+    <section class="abs" data-sketch="light">
+      <h2>Which virtual cup <span class="hl">belongs here?</span></h2>
+      <p class="caption"><span class="hl">Light estimation</span> helps me match the room.</p>
+      <aside class="notes">03:15–03:50 · Ask for a vote. The lamp is on the left. Look at the bright side of each cup and the direction of its shadow. Both cups here are drawings of virtual cups. On mobile ARCore my renderer can use estimates of scene lighting to shade a virtual object. The sketch illustrates the effect; it isn’t a hardware simulation. What if I put the phone down?<br>https://developers.google.com/ar/develop/fundamentals#light_estimation<br>https://developers.google.com/ar/develop/lighting-estimation</aside>
+    </section>
+
+    <section class="abs" data-sketch="bridge">
+      <h2>Android XR on <span class="hl">XREAL AURA</span></h2>
+      <p class="caption">I see the table through the lenses.</p>
+      <aside class="notes">03:50–04:25 · On my phone, the app draws on the camera view. With optical see-through wired XR glasses I see the real table directly, with light added for digital content. AURA connects to a compute puck running Android XR. ARCore for Jetpack XR exposes perception features on supported devices. Same questions, different hardware and APIs. Nothing in the mobile example guarantees AURA support. Before Studio, let’s get the vocabulary right.<br>Refs 01, 08 · https://developer.android.com/develop/xr/devices#xr-glasses · https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore · https://tutorials.xreal.com/docs/aura/specifications/<br>Keynote 48:50–49:35 · https://www.youtube.com/watch?v=8Lmv7LGgL4E&amp;t=2930s</aside>
+    </section>
+
+    <section class="abs vocabulary" data-sketch="grid" data-transition="none">
+      <h2>Before we build, <span class="hl">what do these mean?</span></h2>
+      <aside class="notes">04:25–04:40 · Ask for a term. Right opens Anchor, Right returns, Right opens Plane. Click any label or press 1–8 to jump; Left reverses. Pick one surface throughout: the spot beside the cup. These are concepts, not a promise that every device or SDK supports them.</aside>
+
+      <div class="concept" id="anchor" data-term="Anchor" data-sketch="anchor">
+        <p class="caption">A tracked <span class="hl">location and orientation</span> for attaching content.</p>
+        <aside class="notes">04:40–05:30 · What’s an anchor? Look at the little axes beside the saucer. The reference has a location AND an orientation. As the map improves, its estimated pose can change. A virtual cup and saucer using the same nearby reference keep their relationship when that reference is corrected. For our real chai, anchor the answer to the table plane beside it. Moving the real cup won’t move the note. Check tracking state. Saving it for tomorrow is a separate question.<br>Refs 15–19 · https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/anchors<br>Refs 20, 43 · https://developers.google.com/ar/develop/anchors#how_anchors_work<br>Ref 21 · https://developer.android.com/develop/xr/jetpack-xr-sdk/work-with-entities#manipulate-entities</aside>
+      </div>
+      <div class="concept" id="plane" data-term="Plane" data-sketch="plane">
+        <p class="caption">A detected <span class="hl">flat patch</span> with a pose and an estimated boundary.</p>
+        <aside class="notes">05:30–06:05 · Point out the legs versus the yellow patch. Mobile ARCore detects a common surface from feature points. ARCore for Jetpack XR exposes a plane’s centre pose, dimensions and boundary vertices. A semantic label may identify a table. Boundaries can change. The plane is neither the whole table nor proof of what the object is.<br>Refs 09–11, 17 · https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/planes#retrieve-state<br>https://developers.google.com/ar/develop/fundamentals#environmental_understanding</aside>
+      </div>
+      <div class="concept" id="raycast" data-term="Raycast / Hit test" data-sketch="raycast">
+        <p class="caption">Cast a ray. A hit test finds <span class="hl">where it intersects</span> tracked geometry.</p>
+        <aside class="notes">06:05–06:40 · My tap gives a direction, not a distance. Follow the ray through the tabletop towards the floor. Several hits are possible. I choose an eligible table hit, then use its pose to place content. A hit is not an anchor.<br>Refs 12, 42 · https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/planes#perform-hit-test<br>Android Developers 04:45–05:13 · https://www.youtube.com/watch?v=bz_01jWmNZc&amp;t=285s</aside>
+      </div>
+      <div class="concept" id="mesh" data-term="Mesh" data-sketch="mesh">
+        <p class="caption">Connected <span class="hl">triangles</span> approximate the shape of a surface.</p>
+        <aside class="notes">06:40–07:10 · A single plane misses a curved surface. Trace the triangles that bend around the cup. This is a conceptual illustration, not a scan or a claim about resolution. Android XR’s OpenXR scene-meshing extension depends on runtime support. Don’t assume this capability on AURA or in the prepared app.<br>Refs 39, 44 · https://developer.android.com/develop/xr/openxr/extensions/XR_ANDROID_scene_meshing<br>Unity example 04:15–04:44 · https://www.youtube.com/watch?v=bz_01jWmNZc&amp;t=255s</aside>
+      </div>
+      <div class="concept" id="depth" data-term="Depth / Occlusion" data-sketch="occlusion">
+        <p class="caption">Depth estimates <span class="hl">distance.</span> Occlusion hides what’s behind.</p>
+        <aside class="notes">07:10–07:45 · The same note sits behind the same cup. Without a depth comparison the renderer may draw over the cup. The real cup should hide the part of the note behind it. That effect is occlusion. Check supported depth maps and permissions before using depth data. Don’t assume a perfect measurement for every pixel.<br>Refs 13, 35, 38 · https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/depth<br>Ref 14 · https://developers.google.com/ar/develop/depth#enable_occlusion</aside>
+      </div>
+      <div class="concept" id="bounds" data-term="Bounding box" data-sketch="bounds">
+        <p class="caption">A <span class="hl">3D box</span> estimates how much space an object occupies.</p>
+        <aside class="notes">07:45–08:15 · I can reserve room for a laptop without tracing every key. A box includes empty air. The Android Developers example uses Unity. In supported Jetpack XR versions, AugmentedObject.State exposes centre pose, extents and category. This is not live object tracking in Reality Lab.<br>14:10–14:49 · https://www.youtube.com/watch?v=bz_01jWmNZc&amp;t=850s<br>https://developer.android.com/reference/kotlin/androidx/xr/arcore/AugmentedObject.State<br>https://developer.android.com/reference/kotlin/androidx/xr/runtime/math/BoundingBox</aside>
+      </div>
+      <div class="concept" id="marker" data-term="Marker" data-sketch="marker">
+        <p class="caption">Recognise <span class="hl">known artwork.</span> Track its position and orientation.</p>
+        <aside class="notes">08:15–08:50 · A picture can be a marker. Give the tracker a reference image. When it recognises the artwork in the camera view, it estimates the image’s pose. I can draw something relative to that pose. Turning the card changes the pose, not the design. Don’t give away what the QR does yet. Advance for the live invitation.<br>Image targets: https://hiukim.github.io/mind-ar-js-doc/quick-start/overview/<br>Separate native example: QrCode.State distinguishes data from centerPose. https://developer.android.com/reference/kotlin/androidx/xr/arcore/QrCode.State</aside>
+      </div>
+      <div class="invitation" data-followup>
+        <img src="assets/invitation.png" alt="Asha and Kabir’s floral wedding invitation, Mumbai, 19 December 2026">
+        <img class="qr" src="assets/Shaadi-QR.png" alt="Scan to open https://imdigitalashish.github.io/shaadi-webar/">
+        <div class="fragment">
+          <aside class="notes">08:50–10:00 · “Aapne woh shaadi ke cards dekhe hain, jisme phone lagate hi dulha-dulhan naachne lagte hain?”<br>“Chalo, aaj kisi ki shaadi karwate hain. Sab apne phones nikalo.”<br>Scan the QR with your phone camera. Open the link, tap Scan invitation, grant camera access and aim at the whole floral card, including the border. Leave the default upright setting for the projector. Phones need internet. Wait 45–60 seconds. Once people have it working, ask them to keep the card in view. Press → once to hide only the QR.<br>https://imdigitalashish.github.io/shaadi-webar/</aside>
+        </div>
+        <div class="fragment card-only">
+          <aside class="notes">10:00–10:20 · “Abhi maine QR code hata diya. Phir bhi chal raha hai. Kyun?”<br>The QR opened the web app. MindAR recognises the invitation artwork and tracks its pose. This is web AR, not native ARCore. It doesn’t need to understand a wedding.<br>“Card 2D hai. Camera ki image bhi 2D hai. Lekin inka relationship 3D hai.”<br>← restores the QR. → returns to the grid, then Persistence.<br>https://imdigitalashish.github.io/shaadi-webar/<br>https://hiukim.github.io/mind-ar-js-doc/quick-start/overview/</aside>
+        </div>
+      </div>
+      <div class="concept" id="persistence" data-term="Persistence" data-sketch="persist">
+        <p class="caption">Save an anchor so you can <span class="hl">load it in a later session.</span></p>
+        <aside class="notes">10:20–11:00 · Turning my head didn’t end the session. Closing the app might. Local anchor persistence is opt-in. Save the anchor, keep its ID and try to resolve it later. The app still owns the answer. Relocalization may fail. This doesn’t automatically share an anchor with anyone else. Return to the grid, then advance to the silent example.<br>Refs 23–24 · https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/anchors#persist-anchor<br>09:03–09:56 · https://www.youtube.com/watch?v=bz_01jWmNZc&amp;t=543s</aside>
+      </div>
+    </section>
+
+    <section class="abs demo" data-demo="depthlab-raycast" data-transition="none">
+      <video src="assets/depthlab-raycast.mp4" preload="none" muted playsinline loop data-ignore></video>
+      <aside class="notes">11:00–11:20 · One quick prediction: what will the white ring do as the bark tilts? The hit gives a position and orientation. Google ARCore Depth Lab on mobile, not a recording of AURA or the conference. Enough talking. Let’s open Studio.<br>Copyright 2020 Google LLC · right column of depthlab.gif converted to H.264 · Apache 2.0 · assets/media-credits.txt<br>https://github.com/googlesamples/arcore-depth-lab/tree/d6e522f55590b6319576834f4164704d7eb8ab78</aside>
+    </section>
+
+    <section class="abs" data-sketch="project">
+      <div class="side right">
+        <h2>Let’s open<br><span class="hl">Android Studio.</span></h2>
+        <p>New Project → XR</p>
+        <p class="small">Canary · Kotlin</p>
+      </div>
+      <aside class="notes">11:20–12:05 · Switch to the installed Android Studio Canary. File → New → New Project → XR. Choose the template for headsets and wired glasses. Next, give it a name, Finish. Walk through the wizard; don’t wait for a build. This is a starting point, not the custom app. In SDK Manager → SDK Tools point out the Emulator, Platform-Tools and Build-Tools if needed.<br>https://developer.android.com/develop/xr/jetpack-xr-sdk/create-project<br>https://developer.android.com/develop/xr/jetpack-xr-sdk/get-studio</aside>
+    </section>
+
+    <section class="abs" data-sketch="avd">
+      <h2>Device Manager → <span class="hl">Create Virtual Device</span></h2>
+      <p class="caption">XR Glasses → Preview API → Finish</p>
+      <aside class="notes">12:05–12:50 · Tools → Device Manager → + → Create Virtual Device. Pick XR → XR Glasses, not a phone or the headset. Next, select the Preview API system image, ARM64 on this Mac. Finish and confirm the download on first setup. Cancel instead of creating another copy on stage. Use the installed RealityLab_XR_Glasses AVD. No phone pairing for this wired glasses emulator.<br>Refs 33, 36, 45–46 · https://developer.android.com/develop/xr/jetpack-xr-sdk/run/create-avds/xr-headsets-glasses#create-avd</aside>
+    </section>
+
+    <section class="abs" data-sketch="spaces">
+      <h2>Now open <span class="hl">the prepared Reality Lab.</span></h2>
+      <div class="studio" data-studio="manifest compose row panel" hidden></div>
+      <aside class="notes">12:50–13:55 · Switch projects. I wrote this Kotlin beforehand. It didn’t come from the template. Use the links to jump to the optional spatial feature in the manifest and the Jetpack XR Compose dependency in Gradle, then show SpatialRow and SpatialPanel in MainActivity. In Home Space my app shares space with others. In Full Space it can spatialize the layout. If Studio doesn’t open, use the file and line under the link.<br>Refs 28–30 · https://developer.android.com/develop/xr/jetpack-xr-sdk/transition-home-space-to-full-space · https://developer.android.com/develop/xr/jetpack-xr-sdk/compose/spatial-panel<br>https://developer.android.com/develop/xr/jetpack-xr-sdk/build-immersive · https://developer.android.com/develop/xr/jetpack-xr-sdk/set-up-sdk</aside>
+    </section>
+
+    <section class="abs" data-sketch="code">
+      <h2>What did I <span class="hl">actually write?</span></h2>
+      <a class="guide-jump" href="#/15/0/0">XR Field Guide →</a>
+      <div class="studio" data-studio="controls rotate shape glimmer" hidden></div>
+      <aside class="notes">13:55–14:15 · This is the original :app module. Open LabControls: the button applies a synthetic correction. Rotation and shape error are computed in Kotlin, not measured device drift. Glimmer is a separate UI example for display glasses: calculateContentColor(background) chooses foreground contrast. Press → for the second runnable module in this same Studio project.<br>Ref 32 · https://developer.android.com/develop/xr/jetpack-xr-sdk/glimmer<br>05:47–06:26 · https://www.youtube.com/watch?v=4NGBZnfnD6o&amp;t=347s</aside>
+      <div class="fragment field-guide">
+        <h2>XR Field Guide</h2>
+        <p class="launch">Run <span class="hl">:perception</span> → RealityLab_XR_Glasses</p>
+        <table aria-label="Open Kotlin source in Android Studio">
+          <thead>
+            <tr><th>Term</th><th>Show sample</th><th>Try device XR</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Anchor</th><td data-studio="anchor-view"></td><td data-studio="anchor-api"></td></tr>
+            <tr><th scope="row">Plane</th><td data-studio="plane-view"></td><td data-studio="plane-api"></td></tr>
+            <tr><th scope="row">Raycast / Hit test</th><td data-studio="trace"></td><td data-studio="hit-api"></td></tr>
+            <tr><th scope="row">Mesh</th><td data-studio="triangles"></td><td class="unavailable">Triangles only · no scene mesh</td></tr>
+            <tr><th scope="row">Depth / Occlusion</th><td data-studio="occluded"></td><td data-studio="depth-api"></td></tr>
+            <tr><th scope="row">Bounding box</th><td data-studio="bounds"></td><td data-studio="bounds-api"></td></tr>
+            <tr><th scope="row">Marker</th><td data-studio="decode"></td><td data-studio="qr-api image-api"></td></tr>
+            <tr><th scope="row">Persistence</th><td data-studio="offset"></td><td data-studio="persist-api load-api"></td></tr>
+          </tbody>
+        </table>
+        <output>Choose a link to open Android Studio.</output>
+        <aside class="notes">14:15–14:40 · XR Field Guide is :perception, not the :app simulation. Select perception → RealityLab_XR_Glasses → Run. Pick a tab, then drag the slider. For Raycast, move past the edge of the table: trace can hit the floor instead. Show sample is simulated geometry, not physical tracking. Try device XR needs a compatible runtime, supported features and permissions. If the runtime is unavailable, stay in Show sample.<br>Pick one example for the timed walkthrough. Anchor and Plane draw the reference and patch. Mesh builds triangles only; no Jetpack scene-mesh extraction here. Depth compares distances. Bounds uses a 2D rectangle. Persistence saves a sample offset, not an XR anchor. For Marker, rotate the bitmap: ZXing decodes the same QR link. The wedding app instead tracks artwork with MindAR in the browser. Its separate tabletop preview uses WebXR hit tests.<br>MindAR: https://github.com/imdigitalashish/shaadi-webar/blob/4f73fe16bfc936b4474cea3a53315c52127f13d0/tracker.js#L29-L48<br>WebXR: https://github.com/imdigitalashish/shaadi-webar/blob/4f73fe16bfc936b4474cea3a53315c52127f13d0/preview.js#L54-L80<br>https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore</aside>
+      </div>
+    </section>
+
+    <section class="abs" data-sketch="run">
+      <h2>Run <span class="hl">Reality Lab.</span></h2>
+      <p class="target">RealityLab_XR_Glasses</p>
+      <p class="caption">Home Space → Full Space</p>
+      <aside class="notes">14:40–15:20 · Switch back to the original :app run configuration → RealityLab_XR_Glasses → Run. Bring Running Devices forward. Toggle Home and Full Space. Point out the side panel and the simulated controls, then return to the deck. If the build stalls, go straight to the next slide. No claim that the emulator measures real tracking quality.<br>Refs 33, 34, 47 · https://developer.android.com/develop/xr/jetpack-xr-sdk/run/emulator/xr-headsets-glasses#run-app-emulator</aside>
+    </section>
+
+    <section class="abs demo" data-demo="hello-android-xr" data-transition="none">
+      <video src="assets/hello-android-xr.mp4" preload="none" muted playsinline loop data-ignore></video>
+      <aside class="notes">15:20–15:55 · This is Google’s separate Hello Android XR sample, NOT Reality Lab. Home → Full Space → 3D controls → Home. One loop. Watch where controls appear outside the main panel.<br>https://github.com/android/xr-samples/tree/71e70b9ab6db6b7dbd775c26a670d1486a803faa/immersive-experiences/hello-android-xr<br>Apache 2.0 · landscape margins cropped · Android robot attribution in assets/media-credits.txt</aside>
+    </section>
+
+    <section class="abs" data-sketch="choice">
+      <h2>We know <span class="hl">where.</span> What should it say?</h2>
+      <p class="caption">Same chai. Same spot. Different question.</p>
+      <aside class="notes">15:55–16:20 · Back to that first photo. I can pin a panel beside the cup. Is the question about the spill, or why the chai looks so pale? Coordinates alone don’t tell me what I meant by “what’s wrong?” Now we can extend this with AI. Pause.</aside>
+    </section>
+
+    <section class="cliff">
+      <h2>Toh <span class="hl">LLM</span> kyun chahiye?</h2>
+      <aside class="notes">16:20–16:30 · Ask it once. Let the room sit with the question.</aside>
+    </section>
+
+    <section class="abs spatial" data-act="2" data-chalk="smaller">
+      <h2>Same 2018 ideas. <span class="hl">Smaller glass.</span></h2>
+      <p class="caption">Hardware shrank. The geometry didn’t change.</p>
+      <aside class="notes">16:30–17:10 · LLM ko ek minute side mein rakho. Point to the phone: plane, ray, hit, anchor. We could already do a lot of this when ARCore 1.0 shipped in 2018. Depth came later, in 2020. On the right: XREAL Project AURA, 2026, with the X1S spatial co-processor. Different hardware, familiar geometry. With AI assistance I can sketch a basic interaction quickly. If that’s easy to copy, where is the real moat?<br>https://blog.google/products-and-platforms/products/google-ar-vr/announcing-arcore-10-and-new-updates-google-lens/<br>https://github.com/google-ar/arcore-android-sdk/releases/tag/v1.18.0<br>https://tutorials.xreal.com/docs/aura/specifications/</aside>
+    </section>
+
+    <section class="abs spatial" data-chalk="reach">
+      <h2><span class="hl">0.0001%</span> own glasses?</h2>
+      <a class="by-hand" style="left:263px;top:744px" href="https://x.com/imdigitalashish/status/1959546279626784905" target="_blank" rel="noopener">My browser build ↗</a>
+      <p class="caption">Marker AR in a browser reaches everyone <span class="hl">here?</span></p>
+      <aside class="notes">17:10–17:50 · Hands up: who owns smart glasses? Now, who has a phone with a browser? The tiny number is a provocation, not an adoption estimate. Neither the drawings nor these hands are a population survey. A lakh-rupee purchase is a different ask from opening a link. In my from-scratch browser marker build, the camera plus image matching gave a pose relative to the target. No native anchor or XR framework was required. You still need camera permission, a compatible browser and a visible marker. That’s one practical way to reach more people.<br>https://x.com/imdigitalashish/status/1959546279626784905<br>https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia</aside>
+    </section>
+
+    <section class="abs spatial" data-chalk="splat">
+      <h2>Meshes → <span class="hl">3D Gaussian Splatting</span></h2>
+      <a class="by-hand" style="left:746px;top:786px" href="https://x.com/imdigitalashish/status/2013783111595606298" target="_blank" rel="noopener">Camera → 3D scene ↗</a>
+      <p class="caption">Real life isn’t made of triangles.</p>
+      <aside class="notes">17:50–18:45 · Recognise that arch? Two ways of drawing the Gateway of India. The dates compare an earlier mesh workflow with the 2023 3DGS paper, not the invention of triangles. Meshes are still useful for surfaces and collision. Fine hair, glass and view-dependent reflections can be hard to capture with a simple textured mesh. In the original 3DGS approach, calibrated views and sparse points initialise overlapping 3D Gaussians. A differentiable renderer lets us optimise their shape, opacity and appearance against the images. The dots here are illustrative, not a reconstruction. Think digital twins, novel views and a possible bridge to world models. A splat is not itself a predictive world model or a requirement for optical see-through AR.<br>https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/<br>https://x.com/imdigitalashish/status/2013783111595606298</aside>
+    </section>
+
+    <section class="abs spatial" data-chalk="lost">
+      <h2>What if your <span class="hl">anchor dies?</span></h2>
+      <p class="caption">Even Meta Quest loses the room. Now you’re blind.</p>
+      <aside class="notes">18:45–19:25 · Kal isi jagah pe wapas aao. How do we find that spot again? A dark room can interrupt tracking even on Quest. A paused track is different from a lost reference after restarting a session without persistence. You can still see the room; what the app no longer knows is the transform from this view to the old map. Stop drawing an unverified pose. If the local history is gone, what other map could we match against?<br>https://www.meta.com/help/quest/598701621088668/<br>https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/anchors#persist-anchor</aside>
+    </section>
+
+    <section class="abs spatial demo" data-demo="vps-scan">
+      <video data-vps-scan src="https://developers.google.com/static/ar/develop/geospatial/images/vps-scan.mp4" preload="none" muted playsinline loop data-ignore></video>
+      <p class="media-error" hidden>Google’s VPS film needs a connection.</p>
+      <p class="caption">ARCore Geospatial · Visual Positioning System</p>
+      <aside class="notes">19:25–20:05 · Street View is the outside map. Watch the camera scan. Google describes over 15 years of Street View imagery, tens of billions of images and a localisation model with trillions of points. GPS and sensors narrow the search; visible features help estimate position and orientation in a covered area. This is outdoor geospatial localisation, not automatic recovery of a private indoor anchor. World models and splats are research directions, not claims about this VPS implementation. If offline, skip the film and use the local Mumbai atlas.<br>Official Google stream, not bundled: https://developers.google.com/static/ar/develop/geospatial/images/vps-scan.mp4<br>https://developers.google.com/ar/develop/geospatial</aside>
+    </section>
+
+    <section class="abs spatial" data-chalk="vectors">
+      <h2>It’s <span class="hl">vector embeddings</span> inside.</h2>
+      <img class="street-view" data-url="https://3.bp.blogspot.com/-5E_5NRqPess/XF237yIVq4I/AAAAAAAADvU/0X8z8zY4fcYDMYnQIzkuQT5v-o7IB3NQgCLcBGAs/s1600/image2.gif" alt="Google Research: localising a camera against the Street View point cloud">
+      <p class="media-error" hidden>Street View animation unavailable.</p>
+      <p class="caption compact">Save visual bytes as embeddings. Recover lost anchors yourself.</p>
+      <aside class="notes">20:05–21:15 · Google’s visual is on the left. On the right, our own buildable version of hierarchical localisation, not a disclosure of Google’s private stack. One vector for the whole frame retrieves likely streets. Local feature descriptors match query pixels to reference features with 3D coordinates. RANSAC rejects inconsistent correspondences. With camera intrinsics, PnP estimates a 6DoF pose. Check inliers and reprojection error. A vector store alone can’t recover an anchor. Keep a mapped reference and the anchor’s transform in that map; recover the camera pose, then reproject. A cloud ID is a handle, not the map itself. Let’s do this on Mumbai photos.<br>https://research.google/blog/using-global-localization-to-improve-navigation/<br>https://arxiv.org/abs/1812.03506<br>https://developers.google.com/ar/develop/geospatial</aside>
+    </section>
+
+    <section class="abs atlas-slide" data-atlas data-transition="none">
+      <a href="../vps-atlas/" class="atlas-link" target="_blank" rel="noopener" aria-label="Open Mumbai VPS 3D Photo Atlas in a new tab">Mumbai ↗</a>
+      <aside class="notes">21:15–23:15 · Live, offline. Drag to orbit the 1,280 real Mumbai photos. This 3D t-SNE view shows visual similarity, not geography. Ask the room to choose: 1 Gateway of India, 2 Taj Mahal Palace, 3 CSMT. A number selects the held-out photo and starts the five beams. From reset, Space also starts a search. Wait four seconds. The browser ranks full 768-dimensional SigLIP2 Base vectors by cosine similarity, not by distance on this plot.<br>Space again: watch mismatches drop and the camera frustum settle. Allow five seconds. The second stage replays precomputed SIFT matches, RANSAC/PnP and refinement. The estimated 3D points use monocular Depth Anything V2 Small and assumed intrinsics, not metric ground truth. This is our teaching demo, not Google’s VPS or a live camera. ← steps back, R resets, → advances the talk, Page Up goes to the prior slide. Mumbai ↗ opens the standalone atlas if needed.<br>Local sources: ../vps-atlas/README.md and ../vps-atlas/credits.json<br>https://huggingface.co/google/siglip2-base-patch16-224<br>https://depth-anything-v2.github.io/</aside>
+    </section>
+
+    <section class="abs spatial" data-chalk="latency">
+      <h2>Why the <span class="hl">puck</span> exists.</h2>
+      <p class="caption">20–30 ms of lag? Keep tracking local.</p>
+      <aside class="notes">23:15–24:05 · Turn your head. Would you want that movement to wait for a network round trip? A big headset carries compute on the head; tethered compute can move some weight off it. In an all-cloud design, variable delay can leave the rendered view behind your movement. Lag can contribute to discomfort. 20–30 ms is an example to think about, not an instant nausea threshold. Local SLAM and rendering are the design principle here. AURA has an X1S spatial co-processor and a Snapdragon Reality Elite puck. XREAL’s 3 ms motion-to-photon specification is not a measured sub-10 ms SLAM budget or a published chip-by-chip partition. SLAM truly is a work of art.<br>https://tutorials.xreal.com/docs/aura/specifications/<br>https://pmc.ncbi.nlm.nih.gov/articles/PMC9761034/</aside>
+    </section>
+
+    <section class="abs spatial" data-chalk="spatial-cloud">
+      <h2>Glass gives balance. <span class="hl">Cloud gives Earth.</span></h2>
+      <p class="caption">Local SLAM resets. Cloud remembers the world.</p>
+      <aside class="notes">24:05–24:55 · Think of a fresh local session without a saved map. Point left: in covered outdoor areas, VPS matches against Street View. Middle: ARCore Cloud Anchors can persist a local feature map for a configured lifetime up to 365 days with keyless authorisation; API-key hosting is limited to a day. Right: two compatible devices can resolve one Cloud Anchor ID and place content relative to the same reference. Alignment quality depends on the scene, not a guaranteed centimetre. Local persistence is also possible. The cloud is useful for scale, persistence and sharing; it doesn’t replace every local operation.<br>https://developers.google.com/ar/develop/geospatial<br>https://developers.google.com/ar/develop/java/cloud-anchors/developer-guide<br>https://developers.google.com/ar/reference/java/com/google/ar/core/Session#hostCloudAnchorAsync</aside>
+    </section>
+
+    <section class="abs spatial" data-chalk="pillars">
+      <h2>Anchor + Interaction solved <span class="hl">WHERE.</span></h2>
+      <p class="caption compact">Now comes the 3rd pillar: Context &amp; Timing.</p>
+      <aside class="notes">24:55–25:35 · My three pillars, not an official chronology. Think 2018: the anchor makes the placement believable. Think of the interaction examples by 2025: I can choose, move and act on it. Spatial cloud can help me return to the same reference or share it. But does a perfect pose tell you who I am, what matters right now or when to stay quiet? That’s the open question. A model can help interpret context; it doesn’t replace geometry or the user’s choice.</aside>
+    </section>
+
+    <section class="cliff">
+      <h2>Enter the <span class="hl">LLM</span>.</h2>
+      <p class="pivot">Context · Timing · Personalised Reality</p>
+      <aside class="notes">25:35–25:45 · Pause here. Act 2 Part B, the LLM era, plugs in after this slide. For the short cut, go directly to the song. Its original full-talk timing is retained.</aside>
+    </section>
+
+    <section class="lyrics">
+      <p>AR bol raha…</p>
+      <p>Mera spatial phat gaya, ek bar ke liye toh ab,</p>
+      <p class="hl">Mera anchor delete kr bhi do…</p>
+      <aside class="notes">39:15–39:40 · Lead the first line. Point to the room for the last one. No audio cue.</aside>
+    </section>
+
+    <section class="thanks">
+      <h2>Thank you</h2>
+      <img src="assets/qr-systemsofashish.svg" alt="Scan for https://systemsofashish.com">
+      <p class="hl">@imdigitalashish</p>
+      <aside class="notes">39:40–39:50 · Leave the QR up while people scan. https://systemsofashish.com</aside>
+    </section>
+
+  </div>
+</div>
+<link rel="stylesheet" href="spatial-cloud.css">
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/reveal/plugin/notes.js"></script>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/MorphSVGPlugin.min.js"></script>
+<script src="vendor/gsap/DrawSVGPlugin.min.js"></script>
+<script src="vendor/rough/rough.js"></script>
+<script src="kit.js"></script>
+<script src="sketches.js"></script>
+<script src="demos.js"></script>
+<script src="vocabulary.js"></script>
+<script src="spatial-cloud.js"></script>
+<script>
+Reveal.initialize({
+  width: 1920, height: 1080, margin: 0.04,
+  hash: true, controls: true, progress: true, slideNumber: 'c/t', scrollActivationWidth: null,
+  center: true, transition: 'fade', plugins: [RevealNotes]
+});
+
+// Introduction: one claim + proof per click; each step replaces the previous one.
+(() => {
+  const slide = document.querySelector('[data-intro]');
+  if (!slide) return;
+  const k = Kit.sketch(slide);
+  k.layer('hl-mai').appendChild(k.rc.ellipse(1252, 442, 370, 170, Kit.O(2101, { stroke: Kit.YEL, strokeWidth: 5 })));
+  k.layer('hl-tb').appendChild(k.rc.rectangle(702, 549, 1156, 48, Kit.O(2102, { stroke: Kit.YEL, strokeWidth: 5 })));
+  const groups = [0, 1, 2, 3, 4, 5, 6].map(i => [...slide.querySelectorAll('.st' + i)]);
+  gsap.set(groups.flat(), { autoAlpha: 0 });
+  const show = stagger => ({ autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger });
+  const tl = gsap.timeline({ paused: true })
+    .addLabel('enter')
+    .fromTo(groups[0], { autoAlpha: 0, y: 30 }, show(0.15))
+    .addLabel('s0');
+  for (let i = 1; i < groups.length; i++) {
+    tl.to(groups[i - 1], { autoAlpha: 0, y: -20, duration: 0.3 })
+      .fromTo(groups[i], { autoAlpha: 0, y: 30 }, show(i === 2 ? 0.3 : i === 6 ? 0.06 : 0.15))
+      .addLabel('s' + i);
+  }
+  Kit.steps(slide, tl);
+})();
+
+if (location.hostname === '127.0.0.1' && new URLSearchParams(location.search).has('watch')) {
+  let previous;
+  async function watch() {
+    try {
+      const versions = await Promise.all(['index.html', 'sketches.js', 'present.js', 'vocabulary.css', 'vocabulary.js', 'demos.js', 'spatial-cloud.js', 'spatial-cloud.css'].map(async file => {
+        const response = await fetch(file, { method: 'HEAD', cache: 'no-store' });
+        if (!response.ok) throw new Error(`Preview: HTTP ${response.status}`);
+        return response.headers.get('Last-Modified') + response.headers.get('Content-Length');
+      }));
+      const version = versions.join(':');
+      if (previous && previous !== version) location.reload();
+      previous = version;
+    } catch (error) {
+      console.warn('Preview refresh paused; retrying.', error);
+    }
+    setTimeout(watch, 2000);
+  }
+  watch();
+}
+</script>
+<script src="present.js"></script>
+</body>
+</html>

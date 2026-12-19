@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">XR Field Guide</string>
+    <string name="anchor">Anchor</string>
+    <string name="plane">Plane</string>
+    <string name="ray">Raycast</string>
+    <string name="mesh">Mesh</string>
+    <string name="depth">Depth</string>
+    <string name="bounds">Bounds</string>
+    <string name="marker">Marker</string>
+    <string name="persistence">Persistence</string>
+</resources>

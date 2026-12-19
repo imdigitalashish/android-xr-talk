@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+.worktrees/
+notes/
+.impeccable/hook.cache.json
+.env
+
+RealityLab/.gradle/
+RealityLab/**/build/
+RealityLab/.idea/
+RealityLab/local.properties
+RealityLab/.kotlin/
+*.iml
+*.hprof

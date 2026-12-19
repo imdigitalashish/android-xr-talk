@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Print or project · Asha &amp; Kabir</title>
+  <link rel="icon" href="lotus.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="card">
+  <img src="invitation.png" width="2000" height="1500" alt="The wedding of Asha and Kabir, 19 December 2026, Mumbai">
+  <nav>
+    <a class="button" href="./">Back</a>
+    <a class="button primary" href="invitation.png" download>Save PNG</a>
+    <button onclick="window.print()">Print</button>
+    <button id="full" hidden>Full screen</button>
+  </nav>
+  <script>
+    const image = document.querySelector('img');
+    const full = document.querySelector('#full');
+    if (document.fullscreenEnabled) {
+      full.hidden = false;
+      full.onclick = () => image.requestFullscreen().catch(() => location.assign(image.src));
+      image.onclick = () => document.fullscreenElement ? document.exitFullscreen() : full.click();
+    }
+  </script>
+</body>
+</html>

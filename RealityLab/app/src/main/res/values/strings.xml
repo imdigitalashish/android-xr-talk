@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Reality Lab</string>
+    <string name="experiment">Anchor surgery</string>
+    <string name="simulation">Simulated tracking</string>
+    <string name="question">Can a rigid array drift off target?</string>
+    <string name="apply">Apply correction</string>
+    <string name="undo">Undo correction</string>
+    <string name="reset">Reset</string>
+    <string name="grouped">1 shared</string>
+    <string name="separate">9 separate</string>
+    <string name="yaw">Rotation</string>
+    <string name="distance">Pivot distance</string>
+    <string name="spread">Outward shift per edge</string>
+    <string name="deformation">Shape error</string>
+    <string name="miss">Centre offset</string>
+    <string name="cm">%1$.2f cm</string>
+    <string name="degrees">%1$.1f°</string>
+    <string name="metres">%1$.1f m</string>
+    <string name="units">9 modules · 50 cm spacing</string>
+    <string name="legend">Outline: original · Dot: pivot · Arrow: offscreen · Drag to orbit</string>
+    <string name="rest">Apply a known pose change, then switch the anchor structure. Outlines show where the modules started.</string>
+    <string name="independent">Each module rotates about its own centre. Opposite columns shift apart. Shape error is the largest change in any pair’s distance.</string>
+    <string name="shared">One pivot keeps all pair distances fixed. Move it farther away: the centre shifts even as the array stays rigid.</string>
+    <string name="five_m">Try 5 m at 1°</string>
+    <string name="diagram">Top view of the nine-module array. %1$s. Centre offset %2$s. Largest change between modules %3$s.</string>
+    <string name="switch_to_home_space_mode">Switch to Home Space Mode</string>
+    <string name="switch_to_full_space_mode">Switch to Full Space Mode</string>
+</resources>

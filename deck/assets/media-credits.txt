@@ -1,0 +1,58 @@
+Google ARCore Depth Lab
+Copyright 2020 Google LLC
+https://github.com/googlesamples/arcore-depth-lab/tree/d6e522f55590b6319576834f4164704d7eb8ab78
+Apache License 2.0 (depthlab-LICENSE.txt).
+Changes to depthlab.gif: cropped the left and centre columns for
+depthlab-geometry.mp4 and the right column for depthlab-raycast.mp4.
+Converted to H.264 MP4, retaining the original frame timing.
+
+Hello Android XR
+https://github.com/android/xr-samples/tree/71e70b9ab6db6b7dbd775c26a670d1486a803faa/immersive-experiences/hello-android-xr
+Apache License 2.0 (depthlab-LICENSE.txt, identical license for both samples).
+Changes: readme/hello_android_xr.gif converted to hello-android-xr.mp4
+in H.264, cropping the landscape margins and retaining the frame timing.
+The Android robot is reproduced or modified from work created and shared
+by Google and used according to terms described in the Creative Commons
+3.0 Attribution License: https://creativecommons.org/licenses/by/3.0/
+
+optics.mp4, persist.mp4, corrections.mp4, references.mp4, bounds.mp4, route.mp4 and
+marker.mp4 are original schematic illustrations for this presentation,
+not recordings of the devices, apps, or conference talks.
+
+ray-audio.mp4 is an original illustration of a ray crossing an obstacle,
+reduced gain and low-pass filtering. Not engine footage or a calibrated
+acoustic simulation. Concept references:
+https://developer.android.com/develop/xr/audio-sdk
+https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-attenuation-in-unreal-engine
+
+Resonance Audio project, Fundamental Concepts
+https://resonance-audio.github.io/resonance-audio/discover/concepts.html
+https://github.com/resonance-audio/resonance-audio/tree/4556a46afd4ffae092aa281bfd072eb0279d3a29/docs/images/concepts
+Apache License 2.0 (identical text: depthlab-LICENSE.txt).
+Changes: spatial-rotate.gif and soundwave-to-ears3.gif converted to silent
+H.264 MP4 at original speed, repeating twice and five times respectively.
+One bottom padding row added to soundwave-to-ears3.mp4 for even height.
+
+Optional publisher streams (Google; internet required)
+Played only on selection using the publisher's own media URLs. No copy is
+included and no permission to download, edit or redistribute is assumed.
+The corresponding notes give the individual URLs and playback order.
+
+Android XR / Jetpack XR: raw depth
+https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/depth
+
+Mobile ARCore (not recordings of AURA or Reality Lab):
+Depth effects, collisions, occlusion, depth of field and hit tests
+https://developers.google.com/ar/develop/depth
+Lighting / environment probe
+https://developers.google.com/ar/develop/lighting-estimation
+Cloud hosting and resolving (not local persistence)
+https://developers.google.com/ar/develop/cloud-anchors
+Augmented Images (tracking a reference image, not QR decoding)
+https://developers.google.com/ar/develop/augmented-images
+
+Research demonstrations (same stream-only conditions, not local inference):
+D4RT · Google DeepMind, dynamic reconstruction and tracking
+https://deepmind.google/blog/d4rt-teaching-ai-to-see-the-world-in-four-dimensions/
+AgentHands · Google Research, gesture demo and orchid tutoring
+https://research.google/blog/agenthands-generating-interactive-hand-gestures-for-spatially-grounded-agent-conversations-in-xr/
